@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spectro Lab — UV-Vis Spectrophotometer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1ec; --ink:#1d2430; --soft:#5d6675; --line:#dcd8cf; --card:#fffdf8;
+  --acc:#6d28d9; --acc2:#a855f7; --ok:#15803d; --okbg:#e7f6ec; --bad:#b91c1c; --badbg:#fdecec; --warn:#b45309;
+  --lcd1:#1a3fc4; --lcd2:#2f5cf0; --lcdt:#eaf1ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);background:
+  radial-gradient(1200px 600px at 85% -10%,rgba(168,85,247,.10),transparent 60%),
+  radial-gradient(900px 500px at -10% 110%,rgba(109,40,217,.08),transparent 60%),var(--bg);min-height:100vh;
+  -webkit-tap-highlight-color:transparent}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0 14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#c026d3);display:grid;place-items:center;box-shadow:0 10px 24px -10px #7c3aed}
+.brand h1{margin:0;font:800 20px/1.1 'Fraunces',serif;letter-spacing:.2px;direction:ltr;text-align:right}
+.brand p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:6px;background:#ebe7de;padding:4px;border-radius:14px}
+.tabs button,.seg button{border:0;background:transparent;font:700 14px 'Cairo';padding:8px 14px;border-radius:10px;color:var(--soft);cursor:pointer}
+.tabs button.on,.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.2)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 40px -30px rgba(30,20,60,.45)}
+.pad{padding:16px}
+.bench{position:relative;padding:14px 14px 10px;background:linear-gradient(180deg,#2a2d33,#202227);border-radius:22px;border:1px solid #15171a;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 50px -30px #000}
+.bench svg{direction:ltr;width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.btn{border:0;cursor:pointer;font:700 14px 'Cairo';padding:10px 14px;border-radius:12px;background:#3a3e46;color:#f1f1f4;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 14px -8px #000;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.96)}
+.btn.acc{background:linear-gradient(135deg,#7c3aed,#a21caf);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 4px 12px -8px rgba(0,0,0,.3)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.pill{font:700 12px 'JetBrains Mono',monospace;color:#cfd3da;background:#15171b;border:1px solid #393d44;border-radius:999px;padding:6px 10px;direction:ltr}
+.tray{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cuv{display:flex;align-items:center;gap:10px;background:#f7f5f0;border:2px solid transparent;border-radius:14px;padding:8px 12px 8px 10px;cursor:pointer;transition:all .2s;color:var(--ink);font:700 13px 'Cairo'}
+.cuv .tube{width:22px;height:40px;border-radius:4px 4px 6px 6px;border:2px solid #9aa3ad;position:relative;overflow:hidden;background:#fff}
+.cuv .tube i{position:absolute;left:0;right:0;bottom:0;height:72%}
+.cuv.sel{border-color:var(--acc2);box-shadow:0 0 0 4px rgba(168,85,247,.25);transform:translateY(-2px)}
+.cuv.used{opacity:.35;pointer-events:none}
+.cuv small{display:block;font-weight:600;color:var(--soft);font-size:11px}
+.seg{display:inline-flex;gap:4px;background:#ebe7de;padding:4px;border-radius:12px}
+.step{border-radius:16px;padding:14px;background:linear-gradient(135deg,#f5f0ff,#fff);border:1px solid #e4d8fb}
+.step .n{font:800 12px 'Cairo';color:var(--acc);letter-spacing:.3px}
+.step .t{font:800 18px/1.5 'Cairo';margin-top:4px}
+.step .h{font-size:13.5px;color:var(--soft);margin-top:4px;line-height:1.7}
+.prog{height:8px;background:#ece7f8;border-radius:99px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c3aed,#c026d3);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;text-align:center;border-bottom:1px solid #ece8df}
+th{font-size:12px;color:var(--soft);font-weight:700}
+td.mono{font:700 14px 'JetBrains Mono',monospace;direction:ltr}
+tr.cur td{background:#f6f0ff}
+.okc{color:var(--ok)} .badc{color:var(--bad)}
+.h2{font:800 15px 'Cairo';margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chart svg{direction:ltr;width:100%;height:auto;display:block}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#1f1a2e;color:#fff;padding:12px 18px;border-radius:14px;font:700 14px 'Cairo';box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transition:all .3s cubic-bezier(.2,1.2,.3,1);z-index:50;max-width:92vw;text-align:center;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#7f1d1d}.toast.ok{background:#14532d}
+.hl{animation:hlp 1.1s ease-in-out infinite}
+@keyframes hlp{0%,100%{filter:drop-shadow(0 0 0 rgba(250,204,21,0))}50%{filter:drop-shadow(0 0 10px rgba(250,204,21,1)) drop-shadow(0 0 3px rgba(250,204,21,1))}}
+.btn.hl,.cuv.hl{animation:hlb 1.1s ease-in-out infinite}
+@keyframes hlb{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.0)}50%{box-shadow:0 0 0 5px rgba(250,204,21,.85)}}
+.key{cursor:pointer}
+.key:active rect,.key:active circle,.key:active ellipse{transform:translateY(1px)}
+.mist{font-size:13px;line-height:1.8;color:var(--bad);margin:8px 0 0;padding-inline-start:18px}
+.modal{position:fixed;inset:0;background:rgba(20,14,35,.55);display:none;place-items:center;z-index:60;padding:16px;backdrop-filter:blur(4px)}
+.modal.on{display:grid}
+.modal .card{max-width:460px;width:100%;padding:22px;text-align:center}
+.big{font:800 54px 'Fraunces',serif;color:var(--acc);line-height:1}
+.note{font-size:12.5px;color:var(--soft);line-height:1.8}
+.doc h3{font:800 17px 'Cairo';margin:18px 0 8px}
+.doc ol,.doc ul{line-height:2;padding-inline-start:22px;margin:0}
+.doc li b{color:var(--acc)}
+.tag{display:inline-block;font:700 11px 'Cairo';padding:2px 8px;border-radius:99px;background:#fff4e5;color:var(--warn);border:1px solid #f6d7a7;margin-inline-start:6px;vertical-align:middle}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+footer{text-align:center;color:#9a9488;font-size:12px;padding:18px 0 8px}
+.lcdtxt{font-family:'JetBrains Mono',monospace}
+.hidden{display:none!important}
+.miniStep{display:none;position:sticky;top:8px;z-index:20;margin-bottom:10px;background:#1f1a2e;color:#fff;border-radius:14px;padding:10px 14px;font:700 14px/1.6 'Cairo';box-shadow:0 12px 28px -14px rgba(0,0,0,.6)}
+.miniStep b{color:#e9d5ff;font-size:12px;display:block}
+@media (max-width:980px){.miniStep.on{display:block}}
+.demo-bar{display:none;align-items:center;gap:10px;background:#1f1a2e;color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font:700 14px 'Cairo'}
+.demo-bar.on{display:flex}
+.dot{width:10px;height:10px;border-radius:50%;background:#f43f5e;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+.flowbar{display:none;position:sticky;top:8px;z-index:30;margin-bottom:12px;background:#1f1a2e;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 14px 30px -16px rgba(0,0,0,.7);align-items:center;gap:10px;flex-wrap:wrap}
+body.flow .flowbar{display:flex}
+body.flow .noflow{display:none!important}
+.fsteps{display:flex;align-items:center;gap:6px;font:700 13px 'Cairo'}
+.fs{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.07);color:#b9b2cc}
+.fs i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:11px}
+.fs.on{background:linear-gradient(135deg,#7c3aed,#a21caf);color:#fff}
+.fs.on i{background:#fff;color:#7c3aed}
+.fs.done{color:#86efac}.fs.done i{background:#14532d;color:#86efac}
+.fline{width:14px;height:2px;background:rgba(255,255,255,.2);border-radius:2px}
+.ftime{font:700 13px 'JetBrains Mono',monospace;direction:ltr;background:rgba(255,255,255,.08);padding:5px 10px;border-radius:99px}
+.setup{max-width:760px;margin:0 auto;display:grid;gap:16px}
+.hero{padding:22px;border-radius:24px;background:linear-gradient(135deg,#2b1559,#5b21b6 55%,#a21caf);color:#fff;position:relative;overflow:hidden}
+.hero h2{margin:0;font:800 24px/1.3 'Cairo'}
+.hero p{margin:6px 0 0;opacity:.85;font-size:14px;line-height:1.8}
+.hero:after{content:"";position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.lbl{font:800 14px 'Cairo';margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.lbl small{font-weight:600;color:var(--soft);font-size:12px}
+.counter{display:flex;align-items:center;justify-content:center;gap:14px}
+.counter button{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:#fff;font:800 22px 'Cairo';cursor:pointer;color:var(--ink)}
+.counter button:active{transform:scale(.94)}
+.cnum{font:800 52px 'Fraunces',serif;color:var(--acc);min-width:110px;text-align:center;line-height:1}
+.cnum small{display:block;font:700 12px 'Cairo';color:var(--soft);margin-top:4px}
+input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:700 13px 'Cairo';cursor:pointer;color:var(--soft)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.orders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ord{border:2px solid var(--line);background:#fff;border-radius:18px;padding:14px;cursor:pointer;text-align:center;transition:all .2s;font-family:'Cairo'}
+.ord .fl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px}
+.ord .fl span{font-size:14px;color:var(--soft)}
+.ord b{display:block;font:800 15px 'Cairo';margin-top:8px;color:var(--ink)}
+.ord small{color:var(--soft);font-size:12px}
+.ord.on{border-color:#7c3aed;background:#faf7ff;box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+.tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:700 14px 'Cairo'}
+.tgl small{display:block;font-weight:600;color:var(--soft);font-size:12px}
+.sw{width:46px;height:28px;border-radius:99px;background:#d6d1c6;position:relative;transition:.2s;flex:none}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tgl.on .sw{background:#7c3aed}.tgl.on .sw:after{right:21px}
+.go{width:100%;padding:16px;font-size:17px;border-radius:16px}
+.paper{max-width:820px;margin:0 auto;background:#fffefb;border:1px solid var(--line);border-radius:6px;box-shadow:0 30px 60px -40px rgba(30,20,60,.55),0 1px 0 #fff inset;padding:28px 30px 20px;position:relative;direction:ltr;text-align:left;font-family:Arial,'Helvetica Neue',sans-serif}
+.paper:before{content:"";position:absolute;inset:0 auto 0 48px;width:1px;background:rgba(220,38,38,.18)}
+.phead{border-bottom:2px solid #1d2430;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.phead h3{margin:0;font:800 19px Arial,sans-serif;letter-spacing:.2px}
+.phead p{margin:3px 0 0;font-size:12.5px;color:#5d6675}
+.pmeta{font-size:12.5px;color:#5d6675;text-align:right}
+.qq{padding:12px 0 14px 0;border-bottom:1px dashed #e7e2d7;scroll-margin-top:90px}
+.qq:last-child{border-bottom:0}
+.qt{font-weight:700;font-size:15px;line-height:1.55;display:flex;gap:8px}
+.qt .qn{flex:none;min-width:26px}
+.opts{display:grid;gap:6px;margin:10px 0 0 34px}
+.op{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14.5px;line-height:1.5;border:1px solid transparent;transition:background .15s,border-color .15s}
+.op:hover{background:#f6f3ec}
+.op .bb{flex:none;width:24px;height:24px;border-radius:50%;border:1.6px solid #8a8f98;display:grid;place-items:center;font:700 11.5px Arial;color:#5d6675;transition:all .15s;margin-top:-1px}
+.op.sel{background:#f5f0ff;border-color:#ddd0fb}
+.op.sel .bb{background:#1d2430;border-color:#1d2430;color:#fff;transform:scale(1.06)}
+.rev .op{cursor:default}
+.rev .op.right{background:#e7f6ec;border-color:#bfe5cb}
+.rev .op.right .bb{background:#15803d;border-color:#15803d;color:#fff}
+.rev .op.wrong{background:#fdecec;border-color:#f5c2c2}
+.rev .op.wrong .bb{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.qbadge{font:700 11px 'Cairo';padding:2px 8px;border-radius:99px;margin-left:auto;flex:none;align-self:flex-start}
+.qbadge.ok{background:#e7f6ec;color:#15803d}.qbadge.no{background:#fdecec;color:#b91c1c}.qbadge.skip{background:#fff4e5;color:#b45309}
+.sbar{position:sticky;bottom:10px;z-index:25;max-width:820px;margin:14px auto 0;background:rgba(31,26,46,.96);backdrop-filter:blur(6px);color:#fff;border-radius:18px;padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.sbar .pr{flex:1;min-width:0}
+.sbar .pr b{font:700 13px 'Cairo'}
+.sbar .trk{height:6px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin-top:6px}
+.sbar .trk i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#f0abfc);transition:width .35s}
+.qnav{display:flex;flex-wrap:wrap;gap:5px;max-width:820px;margin:0 auto 12px;direction:ltr}
+.qnav a{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 12px Arial;background:#fff;border:1px solid var(--line);color:var(--soft);cursor:pointer;text-decoration:none}
+.qnav a.on{background:#1d2430;color:#fff;border-color:#1d2430}
+.qnav a.ok{background:#15803d;color:#fff;border-color:#15803d}.qnav a.no{background:#b91c1c;color:#fff;border-color:#b91c1c}.qnav a.skip{background:#f59e0b;color:#fff;border-color:#f59e0b}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:640px){.flowbar{flex-wrap:nowrap;gap:6px;padding:8px}.fs{padding:4px 8px;font-size:12px;gap:4px}.fs i{width:18px;height:18px}.fline{display:none}.ftime{font-size:11px;padding:4px 7px}#fSubmitDev,#fQuit{padding:6px 9px!important;font-size:12px}.qq{scroll-margin-top:70px}.rgrid{grid-template-columns:1fr 1fr}.rgrid .tot{grid-column:1/-1}.paper{padding:20px 14px 14px}.paper:before{display:none}.opts{margin-left:0}.orders{grid-template-columns:1fr}}
+.rc{border-radius:18px;padding:16px;background:#fff;border:1px solid var(--line);text-align:center}
+.rc .v{font:800 34px 'Fraunces',serif;line-height:1.1;color:var(--ink)}
+.rc small{display:block;color:var(--soft);font:700 12px 'Cairo';margin-top:4px}
+.rc.tot{background:linear-gradient(135deg,#2b1559,#7c3aed);color:#fff;border:0}
+.rc.tot .v{color:#fff;font-size:44px}.rc.tot small{color:#e9d5ff}
+.ring{width:120px;height:120px;margin:0 auto}
+.pass{animation:pop .6s cubic-bezier(.2,1.4,.3,1)}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.trans{text-align:center}
+.trans .ic{font-size:46px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 18c3-10 6-10 9 0s6 10 9 0"/><path d="M12 3v3"/></svg></div>
+      <div><h1>Spectro Lab · UV-Vis</h1><p>محاكاة تجربة KMnO₄ — إيجاد λ<sub>max</sub> زي السكشن بالظبط</p></div>
+    </div>
+    <div class="tabs noflow" role="tablist">
+      <button class="on" data-tab="sim">🔬 المحاكاة</button>
+      <button data-tab="steps">📋 الخطوات</button>
+      <button data-tab="exam">🎓 امتحان العملي</button>
+    </div>
+  </header>
+
+
+  <div class="flowbar" id="flowBar">
+    <div class="fsteps" id="fSteps"></div>
+    <span style="flex:1"></span>
+    <span class="ftime" id="fTime">00:00</span>
+    <button class="btn light" id="fSubmitDev" style="padding:6px 12px">سلّم ✓</button>
+    <button class="btn" id="fQuit" style="padding:6px 12px;background:#3a3046">✕</button>
+  </div>
+  <section id="tab-sim">
+    <div class="demo-bar" id="demoBar"><span class="dot"></span><span id="demoTxt">بيتعمل قدامك…</span><span style="flex:1"></span><button class="btn light" id="demoStop" style="padding:6px 12px">⏹ وقّف</button></div>
+    <div class="grid">
+      <div>
+        <div class="miniStep" id="miniStep"></div>
+        <div class="bench">
+          <svg id="dev" viewBox="0 0 900 560" aria-label="UV-Vis Spectrophotometer">
+            <defs>
+              <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f1ee"/><stop offset="1" stop-color="#dedcd6"/></linearGradient>
+              <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eeeeea"/></linearGradient>
+              <linearGradient id="gLcd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1636b8"/><stop offset="1" stop-color="#2f5cf0"/></linearGradient>
+              <linearGradient id="gLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2e33"/><stop offset=".12" stop-color="#16181b"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+              <linearGradient id="gKey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfbfb"/><stop offset="1" stop-color="#dfe2e5"/></linearGradient>
+              <radialGradient id="gBeam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fef3c7" stop-opacity=".9"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+              <filter id="fSh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".45"/></filter>
+              <clipPath id="cpComp"><rect x="502" y="96" width="310" height="304" rx="8"/></clipPath>
+              <filter id="fGlow"><feGaussianBlur stdDeviation="3"/></filter>
+            </defs>
+            <rect x="70" y="440" width="760" height="62" rx="16" fill="#0f1012"/>
+            <rect x="24" y="28" width="852" height="438" rx="44" fill="url(#gBody)" filter="url(#fSh)"/>
+            <path d="M24 120 Q24 28 116 28 L784 28 Q876 28 876 120" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/>
+            <rect x="150" y="58" width="300" height="372" rx="10" fill="url(#gPlate)" stroke="#e1dfd9"/>
+            <rect x="178" y="84" width="244" height="318" rx="6" fill="#c9ced3" stroke="#b5bbc1"/>
+
+            <g id="lcd">
+              <rect x="198" y="100" width="204" height="80" rx="5" fill="#1d252e"/>
+              <rect x="204" y="105" width="192" height="70" rx="3" fill="url(#gLcd)"/>
+              <text id="lcd1" class="lcdtxt" x="212" y="122" font-size="11" fill="#cfe0ff">λ = --- nm</text>
+              <text id="lcdM" class="lcdtxt" x="388" y="122" font-size="11" fill="#cfe0ff" text-anchor="end">Abs</text>
+              <text id="lcd2" class="lcdtxt" x="388" y="155" font-size="27" font-weight="700" fill="#eef4ff" text-anchor="end">-.---</text>
+              <text id="lcd3" class="lcdtxt" x="212" y="169" font-size="9.5" fill="#bcd0ff">READY</text>
+            </g>
+
+            <g class="key" data-k="nx"><rect x="200" y="190" width="44" height="20" rx="10" fill="#4a5361"/><text x="222" y="204" font-size="9.5" font-weight="700" fill="#e7c26a" text-anchor="middle" font-family="Cairo">SET</text></g>
+            <g class="key" id="k-go" data-k="go"><rect x="250" y="190" width="44" height="20" rx="10" fill="#4a5361"/><text x="272" y="204" font-size="9.5" font-weight="700" fill="#e7c26a" text-anchor="middle" font-family="Cairo">GOλ</text></g>
+            <g class="key" id="k-zero" data-k="zero"><rect x="300" y="190" width="44" height="20" rx="10" fill="#4a5361"/><text x="322" y="204" font-size="9.5" font-weight="700" fill="#e7c26a" text-anchor="middle" font-family="Cairo">ZERO</text></g>
+            <g class="key" data-k="nx"><rect x="350" y="190" width="48" height="20" rx="10" fill="#4a5361"/><text x="374" y="204" font-size="9.5" font-weight="700" fill="#e7c26a" text-anchor="middle" font-family="Cairo">PRINT</text></g>
+            <line x1="198" y1="218" x2="402" y2="218" stroke="#a9afb6"/>
+
+            <g id="pad"></g>
+
+            <g class="key" data-k="nx"><path d="M392 228 h12 l8 8 v12 l-8 8 h-12 l-8 -8 v-12 z" fill="#f2a516" stroke="#c98306"/><text x="398" y="245" font-size="6.5" font-weight="800" fill="#fff4d6" text-anchor="middle" font-family="Cairo">START</text></g>
+            <g class="key" data-k="nx"><circle cx="398" cy="282" r="11" fill="#e9ecef" stroke="#3a4250" stroke-width="2.5"/><path d="M392.5 285 L398 277 L403.5 285 Z" fill="#3a4250"/></g>
+            <g class="key" data-k="nx"><circle cx="398" cy="312" r="11" fill="#e9ecef" stroke="#3a4250" stroke-width="2.5"/><path d="M392.5 309 L398 317 L403.5 309 Z" fill="#3a4250"/></g>
+            <line x1="198" y1="344" x2="402" y2="344" stroke="#a9afb6"/>
+            <rect x="204" y="352" width="190" height="28" rx="14" fill="#3e4652"/>
+            <g class="key" id="k-ret" data-k="enter"><rect x="208" y="355" width="60" height="22" rx="11" fill="#eef0f2"/><text x="238" y="370" font-size="8.5" font-weight="800" fill="#3a4250" text-anchor="middle" font-family="Cairo">RETURN</text></g>
+            <g class="key" id="k-enter" data-k="nx"><circle cx="299" cy="366" r="17" fill="#22b14c" stroke="#3e4652" stroke-width="3"/><text x="299" y="369.5" font-size="8" font-weight="800" fill="#eafff0" text-anchor="middle" font-family="Cairo">ENTER</text></g>
+            <g class="key" id="k-clear" data-k="del"><rect x="330" y="355" width="60" height="22" rx="11" fill="#eef0f2"/><text x="360" y="370" font-size="8.5" font-weight="800" fill="#3a4250" text-anchor="middle" font-family="Cairo">CLEAR</text></g>
+
+            <g id="comp">
+              <rect x="492" y="86" width="330" height="324" rx="12" fill="#2a2e34" stroke="#121417" stroke-width="2"/>
+              <rect x="502" y="96" width="310" height="304" rx="8" fill="#33383f"/>
+              <line x1="618" y1="104" x2="618" y2="392" stroke="#8b929b" stroke-width="5" stroke-linecap="round"/>
+              <line x1="696" y1="104" x2="696" y2="392" stroke="#8b929b" stroke-width="5" stroke-linecap="round"/>
+              <g id="beam" opacity=".9">
+                <rect x="505" y="240" width="304" height="22" fill="url(#gBeam)"/>
+                <line x1="505" y1="251" x2="809" y2="251" stroke="#fde68a" stroke-width="2" stroke-dasharray="6 6"/>
+                <text x="515" y="236" font-size="11" fill="#fde68a" font-family="Cairo" font-weight="700">مسار الضوء ←</text>
+              </g>
+              <g id="carriage" clip-path="url(#cpComp)"></g>
+            </g>
+
+            <g id="g-lid" style="cursor:pointer">
+              <rect id="lidRect" x="486" y="80" width="342" height="336" rx="14" fill="url(#gLid)" stroke="#000" stroke-width="2"/>
+              <rect x="498" y="92" width="318" height="8" rx="4" fill="#fff" opacity=".06"/>
+              <text id="lidTxt" x="657" y="252" font-size="15" fill="#8b919a" text-anchor="middle" font-family="Cairo" font-weight="700">دوس لفتح الغطا</text>
+            </g>
+
+            <g id="g-rod" style="cursor:grab;touch-action:none">
+              <rect x="600" y="440" width="108" height="118" fill="transparent"/>
+              <g id="rodMove">
+                <rect id="rodBar" x="648" y="430" width="12" height="40" rx="2" fill="#c9ced4" stroke="#8d939a"/>
+                <g id="rodTicks"></g>
+                <rect x="634" y="466" width="40" height="16" rx="5" fill="#2b2e33" stroke="#0e0f11"/>
+                <circle cx="654" cy="490" r="15" fill="#1b1d20" stroke="#4a4f57" stroke-width="2.5"/>
+                <circle cx="654" cy="490" r="6" fill="#33373d"/>
+              </g>
+              <text id="rodTxt" x="690" y="494" font-size="12" fill="#cfd3da" font-family="JetBrains Mono" font-weight="700">POS 1</text>
+              <text x="557" y="494" font-size="10.5" fill="#8a919b" font-family="Cairo" font-weight="700" text-anchor="middle" direction="rtl">اسحب لتحت · زق لفوق</text>
+            </g>
+          </svg>
+          <div class="ctl">
+            <button class="btn" id="c-lid">🔓 افتح الغطا</button>
+            <span class="pill" id="posPill">في مسار الضوء: —</span>
+          </div>
+          <div class="tray" id="tray">
+            <div class="cuv" id="tray-blank" data-c="blank"><span class="tube"><i style="background:linear-gradient(#dff3ff,#c7e9ff)"></i></span><span>Blank<small>ماية مقطرة</small></span></div>
+            <div class="cuv" id="tray-kmno4" data-c="kmno4"><span class="tube"><i style="background:linear-gradient(#a21caf,#6b0f7a)"></i></span><span>KMnO₄<small>العينة</small></span></div>
+          </div>
+        </div>
+        <p class="note" style="margin:10px 4px 0">💡 المكبس اللي قدام تحت: اسحبه لتحت أو دوس عليه، وكل تكة بتنقل الحامل مكان. اسحبه لفوق عشان يرجع. دوس على الزراير اللي على الجهاز نفسه. الكوفيت: اختاره من تحت، وبعدين دوس على مكان فاضي في الحامل والغطا مفتوح. ولو دوست على كوفيت جوه الحامل بيرجع مكانه.</p>
+      </div>
+
+      <div style="display:grid;gap:16px">
+        <div class="card pad">
+          <div class="h2"><span>الوضع</span>
+            <div class="seg noflow"><button class="on" data-mode="guide">🧭 تدريب بالخطوات</button><button data-mode="exam">🎓 امتحان</button></div>
+          </div>
+          <div id="guideBox">
+            <div class="step"><div class="n" id="stN">الخطوة 1</div><div class="t" id="stT"></div><div class="h" id="stH"></div></div>
+            <div class="prog"><i id="stP"></i></div>
+          </div>
+          <div id="examBox" class="hidden">
+            <div class="step"><div class="t">اعمل التجربة كلها لوحدك من غير مساعدة</div><div class="h">قيس الـ KMnO₄ عند 475 و 500 و 525 و 550 و 575 nm، وبعدين حدد λ<sub>max</sub> من الجراف. كل غلطة بتتحسب.</div></div>
+            <div style="display:flex;gap:10px;margin-top:10px;align-items:center;flex-wrap:wrap">
+              <span class="pill" style="color:#fff;background:#7f1d1d;border-color:#991b1b">غلطات: <b id="mCount">0</b></span>
+              <span class="pill" id="eTime">00:00</span>
+            </div>
+            <ul class="mist" id="mList"></ul>
+          </div>
+          <div class="noflow" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn acc" id="btnDemo">▶ شوف الخطوات بتتعمل قدامك</button>
+            <button class="btn light" id="btnReset">↺ من الأول</button>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div class="h2"><span>📝 جدول القرايات</span><button class="btn acc" id="btnRec" style="padding:8px 12px">سجّل القراية</button></div>
+          <table><thead><tr><th>λ (nm)</th><th>A (Abs)</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+        </div>
+
+        <div class="card pad chart">
+          <div class="h2"><span>📈 الجراف (A ضد λ)</span><span id="lmaxTxt" class="pill" style="background:#f3eefe;color:var(--acc);border-color:#e4d8fb">λmax = ?</span></div>
+          <svg id="chart" viewBox="0 0 520 320"></svg>
+          <p class="note" id="chartNote" style="margin:6px 0 0">النقط بتتحط لوحدها كل ما تسجل قراية. لما تخلص الخمسة، دوس على أعلى نقطة عشان تحدد λ<sub>max</sub>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-steps" class="hidden">
+    <div class="card pad doc" style="max-width:900px;margin:0 auto">
+      <h3 style="margin-top:0">🎯 هدف التجربة</h3>
+      <p style="line-height:1.9;margin:0">قياس الامتصاص (Absorbance) لمحلول <b>KMnO₄</b> عند أطوال موجية مختلفة، ورسم الجراف، وتحديد <b>λ<sub>max</sub></b> (الطول الموجي اللي عنده أعلى امتصاص).</p>
+
+      <h3>🧪 المطلوب</h3>
+      <ul>
+        <li>الجهاز: <b>UV-Vis Spectrophotometer</b></li>
+        <li>العينة: <b>KMnO₄</b></li>
+        <li>الـ Blank: <b>ماية مقطرة</b></li>
+        <li>الأطوال الموجية: <b class="ltr">475, 500, 525, 550, 575 nm</b></li>
+        <li>الوحدة على الشاشة: <b>Abs</b></li>
+      </ul>
+
+      <h3>📋 الخطوات بالترتيب</h3>
+      <ol>
+        <li>افتح الغطا الأسود بتاع مكان العينات.</li>
+        <li>حط كوفيت <b>الماية المقطرة (Blank)</b> في الحامل.</li>
+        <li>حط كوفيت <b>KMnO₄</b> في المكان رقم 3، عشان يدخل مسار الضوء مع تاني تكة للمكبس.</li>
+        <li>اقفل الغطا.</li>
+        <li>لكل طول موجي من الخمسة:
+          <ol type="a">
+            <li>دوس <b>GO λ</b>.</li>
+            <li>اكتب الطول الموجي بالأرقام (مثلًا 475).</li>
+            <li>دوس <b>RETURN</b> (اللي تحت على الشمال) عشان تأكد. لو كتبت رقم غلط امسحه بـ <b>CLEAR</b>.</li>
+            <li>اتأكد إن الـ <b>Blank</b> هو اللي في مسار الضوء.</li>
+            <li>دوس <b>ZERO</b> عشان تصفّر الجهاز على الـ Blank، فالشاشة تقرا <b class="ltr">0.000</b>.</li>
+            <li>اسحب <b>المكبس اللي قدام تحت</b> لحد <b>تاني تكة</b>، فالـ <b>KMnO₄</b> يدخل مسار الضوء.</li>
+            <li>اقرا الـ Absorbance من الشاشة واكتبها.</li>
+            <li>زق المكبس لجوه لحد الآخر عشان الـ Blank يرجع، وكرر مع الطول الموجي اللي بعده.</li>
+          </ol>
+        </li>
+        <li>ارسم الجراف: <b>A</b> على المحور الرأسي و <b>λ</b> على المحور الأفقي، وحط النقط ووصّلها.</li>
+        <li>حدد أعلى نقطة: <b>λ<sub>max</sub> = 525 nm</b>.</li>
+      </ol>
+
+      <h3>📊 القرايات من ورقة السكشن</h3>
+      <table style="max-width:420px">
+        <thead><tr><th>λ (nm)</th><th>A</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">475</td><td class="mono">≈ 0.35</td></tr>
+          <tr><td class="mono">500</td><td class="mono">≈ 0.78</td></tr>
+          <tr><td class="mono">525</td><td class="mono"><b>≈ 1.15</b></td></tr>
+          <tr><td class="mono">550</td><td class="mono">≈ 0.98</td></tr>
+          <tr><td class="mono">575</td><td class="mono">≈ 0.55</td></tr>
+        </tbody>
+      </table>
+      <p class="note">الأرقام دي متقرّية من الرسمة اللي في الورقة، يعني تقريبية. القرايات الحقيقية ممكن تختلف شوية من جهاز لجهاز ومن تركيز لتركيز.</p>
+
+      <h3>🔧 أجزاء الجهاز اللي اتستخدمت</h3>
+      <ul>
+        <li><b>الشاشة (LCD):</b> بتعرض الطول الموجي والقراية بالـ Abs.</li>
+        <li><b>GOλ:</b> لتغيير الطول الموجي.</li>
+        <li><b>الكيبورد (0–9):</b> لكتابة رقم الطول الموجي، و <b>RETURN</b> للتأكيد، و <b>CLEAR</b> للمسح.</li>
+        <li><b>ZERO:</b> لتصفير الجهاز على الـ Blank.</li>
+        <li>زراير موجودة ما اتستخدمتش في التجربة: SET و PRINT و START والأسهم و ENTER.</li>
+        <li><b>الغطا الأسود:</b> مكان العينات، ولازم يتقفل وقت القياس.</li>
+        <li><b>حامل الكوفيتات:</b> فيه أكتر من مكان.</li>
+        <li><b>المكبس اللي قدام تحت:</b> بيحرّك الحامل، وكل تكة بتنقلك لمكان، عشان تختار أنهي كوفيت يبقى في مسار الضوء.</li>
+      </ul>
+      
+    </div>
+  </section>
+
+
+  <section id="tab-exam" class="hidden">
+    <div id="exSetup" class="setup">
+      <div class="hero"><h2>امتحان العملي 🎓</h2><p>زي الامتحان الحقيقي بالظبط: جزء على الجهاز + شيت أسئلة MCQ. الأسئلة من البنك بالنص، ولا سؤال من بره.</p></div>
+      <div class="card pad">
+        <div class="lbl"><span>📝 عدد أسئلة الشيت</span><small>البنك فيه 70 سؤال</small></div>
+        <div class="counter"><button id="cMinus">−</button><div class="cnum"><span id="cVal">20</span><small>سؤال</small></div><button id="cPlus">+</button></div>
+        <input type="range" id="cRange" min="1" max="70" value="20">
+        <div class="chips" id="cChips"></div>
+      </div>
+      <div class="card pad">
+        <div class="lbl"><span>🔀 ترتيب الامتحان</span></div>
+        <div class="orders">
+          <div class="ord" data-o="dev"><div class="fl">🔬<span>←</span>📝</div><b>الجهاز الأول</b><small>وبعدين الشيت</small></div>
+          <div class="ord" data-o="sheet"><div class="fl">📝<span>←</span>🔬</div><b>الشيت الأول</b><small>وبعدين الجهاز</small></div>
+        </div>
+      </div>
+      <div class="card pad">
+        <div class="tgl" id="tShuf"><div>لخبط ترتيب الاختيارات<small>الكلام نفسه زي البنك، بس مكان A B C D بيتغير</small></div><span class="sw"></span></div>
+      </div>
+      <button class="btn acc go" id="exStart">ابدأ الامتحان ←</button>
+    </div>
+
+    <div id="exSheet" class="hidden">
+      <div class="qnav" id="qNav"></div>
+      <div class="paper">
+        <div class="phead"><div><h3>Practical Exam — MCQ Sheet</h3><p>PA314 · Instrumental Analysis · Choose the correct answer</p></div><div class="pmeta" id="pMeta"></div></div>
+        <div id="qList"></div>
+      </div>
+      <div class="sbar" id="sBar"><div class="pr"><b id="sCnt">0 / 0</b><div class="trk"><i id="sTrk"></i></div></div><button class="btn acc" id="sSubmit" style="padding:10px 16px">سلّم الشيت ✓</button></div>
+    </div>
+
+    <div id="exResult" class="hidden setup" style="max-width:860px">
+      <div class="card pad pass" style="text-align:center">
+        <div style="font:800 13px 'Cairo';color:var(--soft)">النتيجة النهائية</div>
+        <div id="rEmoji" style="font-size:44px;margin:6px 0"></div>
+        <div class="rgrid" style="margin-top:6px">
+          <div class="rc tot"><div class="v" id="rTot">0%</div><small>المجموع</small></div>
+          <div class="rc"><div class="v" id="rDev">0%</div><small>🔬 الجهاز</small></div>
+          <div class="rc"><div class="v" id="rSheet">0/0</div><small>📝 الشيت</small></div>
+        </div>
+        <p class="note" id="rInfo" style="margin:12px 0 0"></p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+          <button class="btn acc" id="rAgain">↻ امتحان جديد بنفس الإعدادات</button>
+          <button class="btn light" id="rSet">⚙ غيّر الإعدادات</button>
+        </div>
+      </div>
+      <div class="card pad" id="rDevCard">
+        <div class="h2"><span>🔬 غلطات الجهاز</span></div>
+        <div id="rDevInfo" class="note"></div>
+        <ul class="mist" id="rDevList"></ul>
+      </div>
+      <div class="card pad">
+        <div class="h2"><span>📝 مراجعة الشيت</span><div class="seg"><button class="on" data-rf="bad">الغلط بس</button><button data-rf="all">الكل</button></div></div>
+        <div class="qnav" id="rNav" style="margin:0 0 10px"></div>
+        <div class="paper rev" style="box-shadow:none"><div id="rList"></div></div>
+      </div>
+    </div>
+  </section>
+  <footer>Made by Ahmed Anwar Abd El-Nabi</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="exM"><div class="card trans"><div class="ic" id="exMi"></div><h3 id="exMt" style="font:800 20px 'Cairo';margin:6px 0"></h3><p class="note" id="exMp"></p><div style="display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn acc" id="exMok"></button><button class="btn light" id="exMno"></button></div></div></div>
+<div class="modal" id="resM"><div class="card">
+  <div style="font-size:42px">🏁</div>
+  <div style="font:800 20px 'Cairo';margin:6px 0 10px">خلصت الامتحان</div>
+  <div class="big" id="resScore">0</div>
+  <div class="note" id="resInfo" style="margin-top:8px"></div>
+  <ul class="mist" id="resList" style="text-align:right"></ul>
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:14px"><button class="btn acc" id="resAgain">↺ امتحان تاني</button><button class="btn light" id="resClose">قفل</button></div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const LIST = [475, 500, 525, 550, 575];
+const DATA = { 475: 0.350, 500: 0.780, 525: 1.150, 550: 0.980, 575: 0.550 };
+const CNAME = { blank: 'الـ Blank (ماية مقطرة)', kmno4: 'الـ KMnO₄' };
+const model = l => DATA[l] != null ? DATA[l] : Math.max(0.005, 1.15 * Math.exp(-((l - 525) ** 2) / (2 * (l < 525 ? 32.4 : 41) ** 2)) + 0.008);
+const trueA = (item, l) => item === 'blank' ? 0 : item === 'kmno4' ? model(l) : -0.045;
+const drift = l => 0.21 + 0.0007 * Math.abs(l - 500);
+
+let s;
+function fresh(mode) {
+  return { mode: mode || 'guide', lid: false, slots: [null, null, null, null], pos: 0, lambda: null, input: false, buf: '', busy: false, zero: null,
+    table: {}, lmax: null, sel: null, mistakes: [], t0: Date.now(), done: false, msg: '' };
+}
+
+let actx = null;
+function beep(f = 1250, d = .05, v = .05) {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = 'square'; g.gain.value = v; o.connect(g); g.connect(actx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d); o.stop(actx.currentTime + d + .02); } catch {}
+}
+let tT = null;
+function toast(m, k) { const t = $('toast'); t.textContent = m; t.className = 'toast on ' + (k || ''); clearTimeout(tT); tT = setTimeout(() => t.className = 'toast', 2600); }
+function mistake(m) { if (s.mode !== 'exam') return; s.mistakes.push(m); beep(220, .18, .06); }
+
+const PAD = [['1','2','3','4'],['5','6','7','8'],['9','0','.','–']];
+(function buildPad() {
+  const g = $('pad');
+  PAD.forEach((row, r) => row.forEach((k, c) => {
+    const x = 200 + c * 44, y = 228 + r * 38;
+    const e = document.createElementNS(NS, 'g'); e.setAttribute('class', 'key'); e.dataset.k = k === '–' ? 'nx' : k === '.' ? 'dot' : k; e.id = 'k-' + (k === '–' ? 'minus' : k === '.' ? 'dot' : k);
+    e.innerHTML = `<rect x="${x}" y="${y}" width="36" height="26" rx="4" fill="url(#gKey)" stroke="#aab0b7"/><text x="${x + 18}" y="${y + 18}" font-size="13" font-weight="700" fill="#2f3439" text-anchor="middle" font-family="JetBrains Mono">${k}</text>`;
+    g.appendChild(e);
+  }));
+})();
+
+function beamItem() { return s.slots[s.pos]; }
+const NOTCH = 18, rod = { drag: false, f: 0, y0: 0, f0: 0, last: 0, moved: false };
+function clickSnd(strong) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = actx.currentTime, sr = actx.sampleRate, n = Math.floor(sr * .035), buf = actx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = strong ? 2600 : 3400; bp.Q.value = 1.4;
+    const g = actx.createGain(); g.gain.value = strong ? .9 : .55;
+    src.connect(bp); bp.connect(g); g.connect(actx.destination); src.start(t);
+    const o = actx.createOscillator(), og = actx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(strong ? 210 : 260, t); o.frequency.exponentialRampToValueAtTime(90, t + .05);
+    og.gain.setValueAtTime(strong ? .35 : .2, t); og.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(og); og.connect(actx.destination); o.start(t); o.stop(t + .07);
+  } catch {}
+  try { navigator.vibrate && navigator.vibrate(strong ? 22 : 12); } catch {}
+}
+function setRod(f, anim) {
+  const m = $('rodMove'); if (!m) return;
+  m.style.transition = anim ? 'transform .22s cubic-bezier(.3,1.4,.4,1)' : 'none';
+  m.style.transform = `translateY(${f * NOTCH}px)`;
+  const c = $('carr'); if (c) { c.style.transition = anim ? 'transform .3s cubic-bezier(.3,.8,.3,1)' : 'none'; c.style.transform = `translateY(${-f * 46}px)`; }
+}
+(function rodTicks() { let h = ''; for (let k = 0; k < 4; k++) h += `<line x1="649" x2="659" y1="${434 + k * 9}" y2="${434 + k * 9}" stroke="#7d848c" stroke-width="1.5"/>`; const g = document.getElementById('rodTicks'); if (g) g.innerHTML = h; })();
+function svgY(e) { const sv = $('dev'), pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(sv.getScreenCTM().inverse()).y; }
+function rodDown(e) {
+  if (demo || s.busy) return;
+  e.preventDefault(); rod.drag = true; rod.moved = false; rod.y0 = e.clientY; rod.f0 = rod.f = s.pos; rod.last = s.pos;
+  $('g-rod').style.cursor = 'grabbing';
+  try { e.target.setPointerCapture(e.pointerId); } catch {}
+}
+function rodMoveEv(e) {
+  if (!rod.drag) return;
+  const dy = e.clientY - rod.y0; if (Math.abs(dy) > 4) rod.moved = true;
+  let f = Math.max(0, Math.min(3, rod.f0 + dy / 30));
+  const k = Math.round(f);
+  if (Math.abs(f - k) < .22) f = k + (f - k) * .35;
+  rod.f = f; setRod(f, false);
+  if (k !== rod.last && Math.abs(f - k) < .2) { rod.last = k; s.pos = k; clickSnd(k > 0 && k < 3 ? false : true); renderLCD(); $('rodTxt').textContent = 'POS ' + (k + 1); }
+}
+function rodUp() {
+  if (!rod.drag) return;
+  rod.drag = false; $('g-rod').style.cursor = 'grab';
+  if (!rod.moved) { const k = s.pos < 3 ? s.pos + 1 : 0; if (k === 0) { for (let i = 0; i < 3; i++) setTimeout(() => clickSnd(i === 2), i * 70); } else clickSnd(false); s.pos = k; }
+  else { const k = Math.round(rod.f); if (k !== s.pos) { s.pos = k; clickSnd(false); } }
+  rod.f = s.pos; setRod(s.pos, true); renderDevice(); after();
+}
+function reading() {
+  if (s.lambda == null) return null;
+  const it = beamItem(), l = s.lambda;
+  if (s.zero && s.zero.l === l) return trueA(it, l) - trueA(s.zero.ref, l);
+  return trueA(it, l) + drift(l);
+}
+function zeroOK() { return s.zero && s.zero.l === s.lambda && s.zero.ref === 'blank'; }
+
+let flick = 0;
+function renderLCD() {
+  const l1 = $('lcd1'), l2 = $('lcd2'), l3 = $('lcd3');
+  if (s.input) { l1.textContent = 'GO TO λ :'; l2.textContent = (s.buf || '_') + ' nm'; l3.textContent = 'RETURN=OK CLEAR=DEL'; return; }
+  l1.textContent = 'λ = ' + (s.lambda == null ? '---' : s.lambda) + ' nm';
+  if (s.busy) { l2.textContent = s.busyTxt || '. . .'; l3.textContent = 'PLEASE WAIT'; return; }
+  if (s.msg) { l2.textContent = s.msgBig || '-.---'; l3.textContent = s.msg; return; }
+  if (s.lambda == null) { l2.textContent = '-.---'; l3.textContent = 'READY · PRESS GO λ'; return; }
+  if (s.lid) { l2.textContent = '-.---'; l3.textContent = 'LID OPEN'; return; }
+  const v = reading(); const jit = (flick % 3 - 1) * 0.001;
+  l2.textContent = (v + (zeroOK() && beamItem() === 'blank' ? 0 : jit)).toFixed(3);
+  l3.textContent = (zeroOK() ? 'ZERO OK' : s.zero && s.zero.l === s.lambda ? 'ZERO ?' : 'NOT ZEROED') + '   POS ' + (s.pos + 1);
+}
+setInterval(() => { flick++; renderLCD(); }, 900);
+
+function renderCarriage() {
+  const g = $('carriage');
+  const cx = 657, slotH = 46, y0 = 251 - s.pos * slotH;
+  let cr = $('carr'); if (!cr) { cr = document.createElementNS(NS, 'g'); cr.id = 'carr'; g.appendChild(cr); }
+  cr.setAttribute('style', `transform:translateY(${-(rod.drag ? rod.f : s.pos) * slotH}px);transition:${rod.drag ? 'none' : 'transform .3s cubic-bezier(.3,.8,.3,1)'}`);
+  let h = `<rect x="${cx - 34}" y="${251 - 25}" width="68" height="${slotH * 3 + 50}" rx="6" fill="#4b5058" stroke="#22252a"/>`;
+  for (let k = 0; k < 4; k++) {
+    const y = 251 + k * slotH; const it = s.slots[k];
+    h += `<g class="slot" id="slot-${k}" data-slot="${k}" style="cursor:pointer"><rect x="${cx - 18}" y="${y - 18}" width="36" height="36" rx="3" fill="#15171a" stroke="#6b7280"/>`;
+    if (it) h += `<rect x="${cx - 14}" y="${y - 14}" width="28" height="28" rx="2" fill="${it === 'kmno4' ? '#86198f' : '#cfeeff'}" stroke="${it === 'kmno4' ? '#4a044e' : '#93c5fd'}" stroke-width="2"/><rect x="${cx - 14}" y="${y - 14}" width="28" height="6" fill="#fff" opacity=".35"/><text x="${cx}" y="${y + 5}" font-size="12" font-weight="800" text-anchor="middle" fill="${it === 'kmno4' ? '#fff' : '#1e3a8a'}" font-family="Cairo">${it === 'kmno4' ? 'S' : 'B'}</text>`;
+    h += `<text x="${cx + 44}" y="${y + 4}" font-size="11" fill="#9aa1aa" font-family="JetBrains Mono">${k + 1}</text></g>`;
+  }
+  cr.innerHTML = h;
+}
+function renderDevice() {
+  $('g-lid').style.display = s.lid ? 'none' : '';
+  $('comp').style.opacity = s.lid ? 1 : 0;
+  $('c-lid').textContent = s.lid ? '🔒 اقفل الغطا' : '🔓 افتح الغطا';
+  if (!rod.drag) setRod(s.pos, true);
+  $('rodTxt').textContent = 'POS ' + (s.pos + 1);
+  const it = beamItem();
+  $('posPill').textContent = 'في مسار الضوء: ' + (it === 'blank' ? 'Blank' : it === 'kmno4' ? 'KMnO₄' : 'فاضي') + ' · POS ' + (s.pos + 1);
+  ['blank', 'kmno4'].forEach(c => { const e = $('tray-' + c); e.classList.toggle('used', s.slots.includes(c)); e.classList.toggle('sel', s.sel === c); });
+  renderCarriage(); renderLCD();
+}
+
+function renderTable() {
+  $('tb').innerHTML = LIST.map(l => {
+    const r = s.table[l];
+    return `<tr class="${s.lambda === l ? 'cur' : ''}"><td class="mono">${l}</td><td class="mono">${r ? r.v.toFixed(3) : '—'}</td><td>${r ? (r.ok ? '<span class="okc">✓</span>' : '<span class="badc" title="القراية دي اتاخدت من غير تصفير صح">✗</span>') : ''}</td></tr>`;
+  }).join('');
+}
+
+function renderChart() {
+  const W = 520, H = 320, L = 56, R = 20, T = 18, B = 46, x0 = 460, x1 = 590, y1 = 1.3;
+  const X = l => L + (l - x0) / (x1 - x0) * (W - L - R), Y = a => H - B - a / y1 * (H - T - B);
+  let h = '';
+  for (let a = 0; a <= 1.2001; a += 0.2) h += `<line x1="${L}" x2="${W - R}" y1="${Y(a)}" y2="${Y(a)}" stroke="#eee9df"/><text x="${L - 8}" y="${Y(a) + 4}" font-size="11" text-anchor="end" fill="#7b8190" font-family="JetBrains Mono">${a.toFixed(1)}</text>`;
+  LIST.forEach(l => h += `<line x1="${X(l)}" x2="${X(l)}" y1="${T}" y2="${H - B}" stroke="#f3efe7"/><text x="${X(l)}" y="${H - B + 18}" font-size="11.5" text-anchor="middle" fill="${s.lmax === l ? '#6d28d9' : '#7b8190'}" font-weight="${s.lmax === l ? 800 : 500}" font-family="JetBrains Mono">${l}</text>`);
+  h += `<line x1="${L}" x2="${L}" y1="${T - 6}" y2="${H - B}" stroke="#4b5563" stroke-width="1.5"/><line x1="${L}" x2="${W - R + 6}" y1="${H - B}" y2="${H - B}" stroke="#4b5563" stroke-width="1.5"/>`;
+  h += `<text x="${L - 40}" y="${T + 4}" font-size="13" font-weight="800" fill="#374151" font-family="Cairo">A</text><text x="${W - R}" y="${H - 8}" font-size="14" font-weight="800" fill="#374151" text-anchor="end" font-family="Cairo">λ (nm)</text>`;
+  const pts = LIST.filter(l => s.table[l]).map(l => [X(l), Y(s.table[l].v), l]);
+  if (pts.length > 1) {
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ` C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+    }
+    h += `<path d="${d}" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  if (s.lmax != null && s.table[s.lmax]) h += `<line x1="${X(s.lmax)}" x2="${X(s.lmax)}" y1="${Y(s.table[s.lmax].v)}" y2="${H - B}" stroke="#6d28d9" stroke-dasharray="5 5" stroke-width="1.6"/>`;
+  const all = LIST.every(l => s.table[l]);
+  pts.forEach(p => h += `<g class="cpt" data-l="${p[2]}" style="cursor:${all ? 'pointer' : 'default'}"><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="${s.lmax === p[2] ? 8 : 6}" fill="${s.lmax === p[2] ? '#6d28d9' : '#fff'}" stroke="#6d28d9" stroke-width="2.5"/></g>`);
+  $('chart').innerHTML = `<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs>` + h;
+  $('lmaxTxt').textContent = 'λmax = ' + (s.lmax == null ? '?' : s.lmax + ' nm');
+}
+
+function busy(txt, ms) { return new Promise(r => { s.busy = true; s.busyTxt = txt; renderLCD(); setTimeout(() => { s.busy = false; renderLCD(); r(); }, ms); }); }
+function lcdMsg(m, big, ms = 1800) { s.msg = m; s.msgBig = big; renderLCD(); clearTimeout(s._mt); s._mt = setTimeout(() => { s.msg = ''; renderLCD(); }, ms); }
+
+const A = {
+  async key(k) {
+    if (s.busy) return;
+    beep();
+    if (k === 'nx') { toast('الزرار ده ما اتستخدمش في التجربة دي'); return; }
+    if (k === 'go') { s.input = true; s.buf = ''; renderLCD(); after(); return; }
+    if (/^[0-9]$/.test(k)) { if (!s.input) { toast('دوس GO λ الأول عشان تكتب الطول الموجي'); return; } if (s.buf.length < 4) s.buf += k; renderLCD(); after(); return; }
+    if (k === 'dot') { return; }
+    if (k === 'del') { if (s.input) { s.buf = s.buf.slice(0, -1); renderLCD(); } return; }
+    if (k === 'enter') {
+      if (!s.input) { toast('RETURN بيأكد الطول الموجي بعد GO λ'); return; }
+      const v = +s.buf;
+      if (!s.buf || v < 320 || v > 1100) { lcdMsg('RANGE 320-1100 nm', 'ERR'); s.input = true; s.buf = ''; toast('الطول الموجي لازم يكون بين 320 و 1100 nm', 'bad'); return; }
+      s.input = false; await busy('λ → ' + v, 900); s.lambda = v; s.zero = null; beep(1600, .08); renderTable(); after(); return;
+    }
+    if (k === 'zero') {
+      if (s.input) { toast('أكد الطول الموجي بـ RETURN الأول'); return; }
+      if (s.lambda == null) { toast('اختار الطول الموجي الأول (GO λ)', 'bad'); return; }
+      if (s.lid) { toast('اقفل الغطا قبل التصفير', 'bad'); mistake('صفّرت والغطا مفتوح'); return; }
+      const ref = beamItem();
+      await busy('ZEROING', 1100);
+      s.zero = { l: s.lambda, ref }; beep(1600, .08);
+      if (ref !== 'blank') { const m = ref === 'kmno4' ? 'صفّرت على الـ KMnO₄ بدل الماية' : 'صفّرت ومفيش كوفيت في مسار الضوء'; toast('⚠️ ' + m + ' — التصفير لازم يكون على الـ Blank', 'bad'); mistake(m); }
+      renderLCD(); after(); return;
+    }
+  },
+  lid() { if (s.busy) return; s.lid = !s.lid; if (!s.lid) s.sel = null; beep(700, .06); renderDevice(); after(); },
+  pull() { if (s.busy) return; if (s.pos < 3) { s.pos++; clickSnd(false); } renderDevice(); after(); },
+  push() { if (s.busy) return; if (s.pos > 0) { s.pos--; clickSnd(false); } renderDevice(); after(); },
+  pick(c) { if (s.slots.includes(c)) return; if (!s.lid) { toast('افتح الغطا الأول'); } s.sel = s.sel === c ? null : c; renderDevice(); },
+  slot(k) {
+    if (!s.lid) { toast('افتح الغطا الأول'); return; }
+    if (s.slots[k] && !s.sel) { s.slots[k] = null; beep(600, .05); renderDevice(); after(); return; }
+    if (!s.sel) { toast('اختار كوفيت من تحت الأول'); return; }
+    if (s.slots[k]) { toast('المكان ده فيه كوفيت'); return; }
+    s.slots[k] = s.sel; s.sel = null; beep(900, .06); renderDevice(); after();
+  },
+  record() {
+    if (s.busy) return;
+    if (s.lambda == null) { toast('اختار الطول الموجي الأول', 'bad'); return; }
+    if (!LIST.includes(s.lambda)) { toast('الطول الموجي ده مش من الخمسة المطلوبين', 'bad'); return; }
+    if (s.lid) { toast('مينفعش تقرا والغطا مفتوح', 'bad'); mistake('حاولت تسجل والغطا مفتوح'); return; }
+    if (beamItem() !== 'kmno4') { toast('لازم الـ KMnO₄ تكون في مسار الضوء (اسحب الذراع)', 'bad'); mistake('سجلت قراية والـ KMnO₄ مش في مسار الضوء'); return; }
+    const ok = zeroOK();
+    if (!ok && s.mode === 'guide') { toast(s.zero && s.zero.l === s.lambda ? 'التصفير مكانش على الـ Blank، صفّر تاني' : 'لازم تصفّر على الـ Blank عند الطول الموجي ده الأول', 'bad'); return; }
+    if (!ok) mistake(`قراية ${s.lambda} nm اتاخدت من غير تصفير صح عند نفس الطول الموجي`);
+    s.table[s.lambda] = { v: Math.round(reading() * 1000) / 1000, ok };
+    beep(1800, .07); toast(`✓ اتسجلت ${s.lambda} nm = ${s.table[s.lambda].v.toFixed(3)}`, ok ? 'ok' : '');
+    renderTable(); renderChart(); after();
+  },
+  lmax(l) {
+    if (!LIST.every(x => s.table[x])) { toast('كمّل الخمس قرايات الأول'); return; }
+    const best = LIST.reduce((a, b) => s.table[b].v > s.table[a].v ? b : a, LIST[0]);
+    if (l !== best) { toast('دي مش أعلى نقطة — λmax هو الطول الموجي اللي عنده أعلى امتصاص', 'bad'); mistake(`اخترت λmax = ${l} وهو مش أعلى نقطة`); if (s.mode === 'guide') return; }
+    s.lmax = l; beep(1900, .1); if (l === best) toast(`🎉 λmax = ${l} nm`, 'ok');
+    renderChart(); after();
+  }
+};
+
+function steps() {
+  const st = [
+    { t: 'افتح الغطا الأسود', h: 'الغطا ده مكان العينات. دوس عليه أو على زرار "افتح الغطا".', hl: ['g-lid', 'c-lid'], ok: () => s.lid || s.slots.includes('blank') },
+    { t: 'حط كوفيت الماية المقطرة (Blank)', h: 'اختار Blank من تحت، وبعدين دوس على أول مكان في الحامل (رقم 1).', hl: () => s.sel === 'blank' ? ['slot-0'] : ['tray-blank'], ok: () => s.slots.includes('blank') },
+    { t: 'حط كوفيت الـ KMnO₄', h: 'اختار KMnO₄، وحطه في المكان رقم 3، عشان يدخل مسار الضوء مع تاني تكة.', hl: () => s.sel === 'kmno4' ? ['slot-2'] : ['tray-kmno4'], ok: () => s.slots.includes('kmno4') },
+    { t: 'اقفل الغطا', h: 'مينفعش تقيس والغطا مفتوح، لأن الضوء اللي بره بيبوّظ القراية.', hl: ['g-lid', 'c-lid'], ok: () => !s.lid && s.slots.includes('blank') && s.slots.includes('kmno4') }
+  ];
+  LIST.forEach(L => {
+    const ls = String(L);
+    st.push(
+      { L, t: `دوس GO λ`, h: `عشان تغيّر الطول الموجي لـ ${L} nm.`, hl: ['k-go'], ok: () => s.input || s.lambda === L },
+      { L, t: `اكتب ${L} بالأرقام`, h: 'من الكيبورد اللي على الجهاز.', hl: () => { const n = ls[s.buf.length]; return n != null && ls.startsWith(s.buf) ? ['k-' + n] : ['k-clear']; }, ok: () => (s.input && s.buf === ls) || s.lambda === L },
+      { L, t: 'دوس RETURN عشان تأكد', h: 'الزرار اللي تحت على الشمال جنب الأخضر. الجهاز هيروح للطول الموجي الجديد.', hl: ['k-ret'], ok: () => s.lambda === L && !s.input && !s.busy },
+      { L, t: 'خلي الـ Blank في مسار الضوء', h: 'لو الـ KMnO₄ هي اللي في مسار الضوء، زق المكبس لجوه لحد الآخر (اسحبه لفوق).', hl: ['g-rod'], ok: () => (beamItem() === 'blank' && s.lambda === L) || (zeroOK() && s.lambda === L) },
+      { L, t: 'صفّر الجهاز على الـ Blank (ZERO)', h: 'الشاشة لازم تقرا 0.000. التصفير بيتعمل تاني مع كل طول موجي جديد.', hl: ['k-zero'], ok: () => zeroOK() && s.lambda === L },
+      { L, t: 'اسحب المكبس لحد تاني تكة', h: 'المكبس اللي قدام تحت: اسحبه لتحت أو دوس عليه. مع تاني تكة الـ KMnO₄ بيدخل مسار الضوء والجهاز يطلع القراية.', hl: ['g-rod'], ok: () => (beamItem() === 'kmno4' && zeroOK() && s.lambda === L) || !!s.table[L] },
+      { L, t: `سجّل القراية عند ${L} nm`, h: 'اقرا الرقم من الشاشة ودوس "سجّل القراية".', hl: ['btnRec'], ok: () => !!s.table[L] }
+    );
+  });
+  st.push({ t: 'حدد λmax من الجراف', h: 'دوس على أعلى نقطة في الجراف. ده الطول الموجي اللي عنده أعلى امتصاص.', hl: () => { const b = LIST.reduce((a, c) => s.table[c] && s.table[a] && s.table[c].v > s.table[a].v ? c : a, LIST[0]); return ['cpt-' + b]; }, ok: () => s.lmax != null });
+  return st;
+}
+const STEPS = steps();
+let stepI = 0;
+function curStep() { while (stepI < STEPS.length && STEPS[stepI].ok()) stepI++; return STEPS[stepI]; }
+function clearHL() { document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); }
+function renderGuide() {
+  clearHL();
+  $('miniStep').classList.toggle('on', s.mode === 'guide');
+  if (s.mode !== 'guide') return;
+  const st = curStep();
+  $('stP').style.width = (stepI / STEPS.length * 100) + '%';
+  if (!st) { $('miniStep').innerHTML = `<b>خلصت ✓</b>λmax = ${s.lmax} nm`; $('stN').textContent = 'خلصت ✓'; $('stT').textContent = `🎉 برافو! λmax = ${s.lmax} nm`; $('stH').textContent = 'جرّب وضع الامتحان وأنت لوحدك.'; return; }
+  $('stN').textContent = `الخطوة ${stepI + 1} من ${STEPS.length}` + (st.L ? ` · λ = ${st.L} nm` : '');
+  $('stT').textContent = st.t; $('stH').textContent = st.h;
+  $('miniStep').innerHTML = `<b>الخطوة ${stepI + 1} من ${STEPS.length}${st.L ? ' · λ = ' + st.L + ' nm' : ''}</b>${st.t}`;
+  const ids = typeof st.hl === 'function' ? st.hl() : st.hl;
+  ids.forEach(id => {
+    if (id.startsWith('cpt-')) { const e = document.querySelector(`.cpt[data-l="${id.slice(4)}"]`); if (e) e.classList.add('hl'); return; }
+    const e = $(id); if (e) e.classList.add('hl');
+  });
+}
+function after() {
+  renderGuide();
+  if (s.mode === 'exam') {
+    $('mCount').textContent = s.mistakes.length;
+    $('mList').innerHTML = s.mistakes.map(m => `<li>${m}</li>`).join('');
+    if (!s.done && s.lmax != null && LIST.every(l => s.table[l])) finishExam();
+  }
+}
+function finishExam() {
+  s.done = true;
+  const good = LIST.filter(l => s.table[l] && s.table[l].ok).length;
+  if (X.on && X.cur === 'dev') { const score = Math.max(0, Math.round(good / 5 * 70 + (s.lmax === 525 ? 30 : 0) - s.mistakes.length * 5)); X.dev = { score, good, lmax: s.lmax, mistakes: s.mistakes.slice(), sec: Math.round((Date.now() - s.t0) / 1000) }; setTimeout(nextPart, 600); return; }
+  const score = Math.max(0, Math.round(good / 5 * 70 + (s.lmax === 525 ? 30 : 0) - s.mistakes.length * 5));
+  const sec = Math.round((Date.now() - s.t0) / 1000);
+  $('resScore').textContent = score + '%';
+  $('resInfo').innerHTML = `قرايات صح: <b>${good}/5</b> · λmax: <b>${s.lmax} nm</b> · الوقت: <b class="ltr">${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}</b>`;
+  $('resList').innerHTML = s.mistakes.length ? s.mistakes.map(m => `<li>${m}</li>`).join('') : '<li class="okc" style="list-style:none">مفيش ولا غلطة 👏</li>';
+  setTimeout(() => $('resM').classList.add('on'), 700);
+}
+setInterval(() => { if (s.mode === 'exam' && !s.done) { const t = Math.round((Date.now() - s.t0) / 1000); $('eTime').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); } }, 1000);
+
+function reset(mode) { stopDemo(); s = fresh(mode || (s && s.mode)); stepI = 0; $('guideBox').classList.toggle('hidden', s.mode !== 'guide'); $('examBox').classList.toggle('hidden', s.mode !== 'exam'); document.querySelectorAll('.seg button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === s.mode)); renderDevice(); renderTable(); renderChart(); after(); }
+
+let demo = null;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function runDemo() {
+  reset('guide'); const my = demo = {};
+  $('demoBar').classList.add('on'); document.body.style.pointerEvents = 'none'; $('demoBar').style.pointerEvents = 'auto';
+  const say = t => { $('demoTxt').textContent = t; };
+  const go = async (fn, t, ms = 950) => { if (demo !== my) throw 0; say(t); await wait(ms * .55); if (demo !== my) throw 0; await fn(); await wait(ms * .45); };
+  try {
+    await go(() => A.lid(), 'بيفتح الغطا');
+    await go(() => A.pick('blank'), 'بيمسك كوفيت الماية المقطرة', 700); await go(() => A.slot(0), 'بيحطه في أول مكان');
+    await go(() => A.pick('kmno4'), 'بيمسك كوفيت الـ KMnO₄', 700); await go(() => A.slot(2), 'بيحطه في المكان التالت');
+    await go(() => A.lid(), 'بيقفل الغطا');
+    for (const L of LIST) {
+      await go(() => A.key('go'), `GO λ → ${L} nm`, 800);
+      for (const d of String(L)) await go(() => A.key(d), `بيكتب ${L}`, 420);
+      await go(() => A.key('enter'), 'RETURN', 1900);
+      while (beamItem() !== 'blank' && s.pos > 0) await go(() => A.push(), 'بيزق المكبس لجوه عشان الـ Blank يرجع', 500);
+      await go(() => A.key('zero'), 'بيصفّر على الـ Blank → 0.000', 2000);
+      await go(() => A.pull(), 'بيسحب المكبس… أول تكة', 700);
+      await go(() => A.pull(), 'تاني تكة → الـ KMnO₄ في مسار الضوء', 1300);
+      await go(() => A.record(), `بيكتب القراية عند ${L} nm`, 1100);
+    }
+    await go(() => A.lmax(525), 'بيحدد أعلى نقطة → λmax = 525 nm', 1400);
+    say('خلصت ✓ جرّب أنت دلوقتي');
+  } catch {}
+  await wait(1200); if (demo === my) stopDemo();
+}
+function stopDemo() { demo = null; $('demoBar').classList.remove('on'); document.body.style.pointerEvents = ''; }
+
+$('dev').addEventListener('click', e => {
+  if (demo) return;
+  const k = e.target.closest('.key'); if (k) return A.key(k.dataset.k);
+  const sl = e.target.closest('.slot'); if (sl && s.lid) return A.slot(+sl.dataset.slot);
+  if (e.target.closest('#g-lid')) return A.lid();
+  if (s.lid && e.target.closest('#comp') && !sl) return;
+});
+$('c-lid').onclick = () => A.lid();
+$('g-rod').addEventListener('pointerdown', rodDown); addEventListener('pointermove', rodMoveEv); addEventListener('pointerup', rodUp); addEventListener('pointercancel', rodUp);
+document.querySelectorAll('.cuv').forEach(c => c.onclick = () => A.pick(c.dataset.c));
+$('btnRec').onclick = () => A.record();
+$('chart').addEventListener('click', e => { const p = e.target.closest('.cpt'); if (p) A.lmax(+p.dataset.l); });
+$('btnReset').onclick = () => reset();
+$('btnDemo').onclick = runDemo; $('demoStop').onclick = () => { stopDemo(); };
+document.querySelectorAll('.seg button[data-mode]').forEach(b => b.onclick = () => reset(b.dataset.mode));
+$('resAgain').onclick = () => { $('resM').classList.remove('on'); reset('exam'); };
+$('resClose').onclick = () => $('resM').classList.remove('on');
+function showTab(t) { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); ['sim', 'steps', 'exam'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== t)); }
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+addEventListener('keydown', e => { if (demo || $('tab-sim').classList.contains('hidden')) return; if (/^[0-9]$/.test(e.key)) A.key(e.key); else if (e.key === 'Enter') A.key('enter'); else if (e.key === 'Backspace') A.key('del'); });
+
+
+const BANK = [{"q":"Which statement best describes instrumental analysis?","o":["Techniques that use specialized instruments to measure a sample's physical and chemical properties and find its composition","Methods that need large sample quantities and are less sensitive","Techniques based only on titration and gravimetry","Manual measurements that avoid electronic signals"],"a":0},{"q":"According to the slides, classical analysis is based on:","o":["Photodiode detection of transmitted light","Titration and gravimetry","Mass-to-charge ratio measurements","Electronic signals from instruments"],"a":1},{"q":"Which of these is listed as a reason instrumental analysis is preferred?","o":["It is less sensitive than classical methods","It needs large sample quantities","High sensitivity and accuracy","It depends on manual measurements"],"a":2},{"q":"In which wavelength range is spectrophotometry mainly used, according to the slides?","o":["1 to 190 nm","10 to 400 nm","800 to 1,500 nm","190 to 800 nm (UV 190-400 nm and visible 400-800 nm)"],"a":3},{"q":"Which photon has the greatest energy?","o":["UV light at 250 nm","Infrared light at 1,000 nm","Visible light at 580 nm","Visible light at 700 nm"],"a":0},{"q":"In the equation E = hν, what does h represent?","o":["Speed of light, 3 × 10<sup>10</sup> cm/s","Planck's constant, 6.6 × 10<sup>-34</sup> J·s","Path length of the cuvette, usually 1 cm","Molar absorptivity, in L mol<sup>-1</sup> cm<sup>-1</sup>"],"a":1},{"q":"Which component isolates a specific wavelength from the polychromatic light source?","o":["Signal processor","Cuvette (sample holder)","Monochromator (prism or diffraction grating)","Detector (photocell or photodiode)"],"a":2},{"q":"Which light source is used for visible light?","o":["Photodiode","Diffraction grating","Deuterium lamp","Tungsten lamp"],"a":3},{"q":"Which cuvette material is suitable for UV measurements?","o":["Quartz","Glass","Plastic","Clear polystyrene"],"a":0},{"q":"In the double-beam spectrophotometer, what is the order of the main components listed in the slides?","o":["Monochromator, light source, detector, sample holder","Light source, monochromator, sample holder (cuvette), detector","Detector, monochromator, light source, sample holder","Light source, sample holder, monochromator, detector"],"a":1},{"q":"In the Beer-Lambert equation A = εbc, what unit does absorbance (A) have?","o":["mol/L","L mol<sup>-1</sup> cm<sup>-1</sup>","No unit","cm"],"a":2},{"q":"A solution has ε = 1.2 × 10<sup>4</sup> L mol<sup>-1</sup> cm<sup>-1</sup>, path length b = 1 cm and concentration c = 2.0 × 10<sup>-5</sup> mol/L. What is its absorbance?","o":["0.024","2.4","0.6","0.24"],"a":3},{"q":"What does the blank solution do when measuring absorbance?","o":["It sets 100% transmittance (0 absorbance) to subtract background interference","It sets the instrument to λmax automatically","It replaces the analyte in the sample","It is a solution of the analyte at its highest concentration"],"a":0},{"q":"An absorption spectrum is a plot of:","o":["Absorbance against concentration","Absorbance against wavelength","Concentration against wavelength","Transmittance against time"],"a":1},{"q":"A calibration curve is a plot of:","o":["Concentration against wavelength","Absorbance against wavelength","Absorbance (y-axis) against concentration (x-axis)","Wavelength against retention time"],"a":2},{"q":"What shape do an absorption spectrum and a calibration curve have?","o":["Both are linear","Both are bell-shaped","Spectrum is linear; calibration curve is bell-shaped","Spectrum is bell-shaped; calibration curve is a linear graph"],"a":3},{"q":"λmax is defined as:","o":["The wavelength at which maximum absorption occurs","The concentration at which absorbance is zero","The wavelength at which the blank is read","The path length of the cuvette"],"a":0},{"q":"Which tool is used to calculate the concentration of an unknown sample?","o":["The absorption spectrum","The calibration curve","The chromatogram","The blank solution"],"a":1},{"q":"In the KMnO<sub>4</sub> practical, the absorption spectrum gave a λmax of:","o":["460 nm","560 nm","525 nm","540 nm"],"a":2},{"q":"At which wavelengths was the KMnO<sub>4</sub> absorbance measured to build the absorption spectrum?","o":["525 nm only","190, 250, 300, 350 and 400 nm","400, 450, 500, 550 and 600 nm","460, 480, 500, 520, 540 and 560 nm"],"a":3},{"q":"In the KMnO<sub>4</sub> standard series, 3 mL of a 1 mg/mL stock solution is made up to 10 mL. What is the final concentration?","o":["0.3 mg/mL","3 mg/mL","0.13 mg/mL","0.03 mg/mL"],"a":0},{"q":"What is the highest concentration in the KMnO<sub>4</sub> calibration series?","o":["0.1 mg/mL","0.5 mg/mL","1.0 mg/mL","5 mg/mL"],"a":1},{"q":"How many standard solutions does the calibration-curve procedure recommend?","o":["20 or more","10 to 15","5 to 8","1 or 2"],"a":2},{"q":"In the KMnO<sub>4</sub> calibration series, 1 mL of the 1 mg/mL stock is made up to 10 mL. What is the final concentration?","o":["0.01 mg/mL","1 mg/mL","0.2 mg/mL","0.1 mg/mL"],"a":3},{"q":"Why is the KMnO<sub>4</sub> standard series measured at 525 nm?","o":["525 nm is the λmax, where absorbance is greatest","525 nm is the midpoint of the UV range","525 nm is the wavelength of the blank","525 nm is where KMnO<sub>4</sub> absorbs no light"],"a":0},{"q":"A shift of λmax to a longer wavelength is called:","o":["Hypochromic effect","Bathochromic shift (red shift)","Hyperchromic effect","Hypsochromic shift (blue shift)"],"a":1},{"q":"A shift of λmax to a shorter wavelength is called:","o":["Hypochromic effect","Hyperchromic effect","Hypsochromic shift (blue shift)","Bathochromic shift (red shift)"],"a":2},{"q":"An increase in absorption intensity is called:","o":["Bathochromic shift","Hypsochromic shift","Hypochromic effect","Hyperchromic effect"],"a":3},{"q":"The λmax of phenol in acidic medium (benzenoid form) is:","o":["270 nm","290 nm","280 nm","254 nm"],"a":0},{"q":"When phenol moves from acidic to alkaline medium, its spectrum shows:","o":["A blue shift and a hypochromic effect","A red shift and a hyperchromic effect","A red shift and a hypochromic effect","No change in λmax, only lower absorptivity"],"a":1},{"q":"The red shift of phenol in alkaline medium is explained by:","o":["Lower solvent polarity alone","A shorter path length in alkaline solution","Participation of a pair of electrons in resonance with the π-electrons of the benzene ring, increasing delocalization","Protonation of the hydroxyl group, which removes its electron pair"],"a":2},{"q":"In acid, aniline's λmax moves to a shorter wavelength (blue shift). The reason is that:","o":["The acid oxidises the benzene ring","The amino group is deprotonated by the acid","The acid lowers the polarity of the solvent","The amino group is protonated, so its electron pair is no longer available for resonance"],"a":3},{"q":"The anilinium ion (aniline in acid medium, sulphanilamide example) has a λmax of:","o":["254 nm","280 nm","290 nm","270 nm"],"a":0},{"q":"10 mL of thymol blue (0.02 g% w/v) is diluted to 25 mL. What is the final concentration?","o":["0.002 g% w/v","0.008 g% w/v","0.02 g% w/v","0.05 g% w/v"],"a":1},{"q":"According to the summary slide, which two factors can change both the wavelength and the absorbance intensity?","o":["Lamp type and recorder paper","Wavelength scan speed and display brightness","pH and solvent","Cuvette material and detector type"],"a":2},{"q":"At 510 nm, which form of methyl orange absorbs most strongly?","o":["The basic form (In-), which is yellow","Neither form; the isosbestic point","Both forms equally","The acidic form (HIn), which is red"],"a":3},{"q":"The isosbestic point of an indicator is:","o":["The point where absorbance stays constant at any pH, and it is diagnostic for each indicator","The pH at which absorbance is zero","The pH at which pKa is determined","The wavelength of maximum absorbance of the basic form"],"a":0},{"q":"In pH = pKa + log([In-]/[HIn]), the pH equals the pKa when:","o":["[In-] = 0","[In-] = [HIn]","[In-] = 10 × [HIn]","[HIn] = 0"],"a":1},{"q":"If [In-] is 10 times [HIn], the pH is:","o":["pKa + 10","pKa + 0.1","pKa + 1","pKa − 1"],"a":2},{"q":"At high pH, which form of methyl orange predominates?","o":["Both forms are always equal","The acidic form, because [HIn] &gt; [In-]","Only H+ ions remain","The basic form, because [In-] &gt; [HIn]"],"a":3},{"q":"In the methyl orange pKa procedure, the absorbance is measured at which wavelength?","o":["510 nm","550 nm","440 nm","350 nm"],"a":0},{"q":"What is used as the blank in the methyl orange pKa experiment?","o":["2 mL of methyl orange plus 2 mL of buffer at pH 7","2 mL of buffer at pH 3.3 made up to 10 mL with distilled water","2 mL of methyl orange made up to 10 mL with 1 N HCl","Distilled water only"],"a":1},{"q":"Which two methods are used to find the pKa from the absorbance-versus-pH plot?","o":["Method of standard addition","Tswett and Rf methods","Bisection method and circle-fit method","Titration and gravimetry"],"a":2},{"q":"Chromatography is a technique for:","o":["Measuring the mass-to-charge ratio of molecules","Measuring electron transfer at electrodes","Measuring the light absorbed by a sample at one wavelength","Separating two or more dissolved solids present in a solution in very small quantities"],"a":3},{"q":"Chromatography was first developed in 1903 by:","o":["Mikhail Tswett, who separated plant pigments on a calcium carbonate column","A pharmacist, who used HPLC for drug analysis","A Greek botanist, who separated amino acids on a silica column","A German chemist, who separated drugs on a paper strip"],"a":0},{"q":"In Tswett's experiment, which pigment appeared orange?","o":["Xanthophylls","Carotenes","Chlorophyll","Plant alkaloids"],"a":1},{"q":"The analyte in chromatography is:","o":["The solvent that moves the sample through the column","The detector signal recorded on the chromatogram","The substance to be separated, which is normally what is needed from the mixture","The packing material fixed inside the column"],"a":2},{"q":"The stationary phase is:","o":["The detector","The solvent only","The phase that moves through the column","The packing material immobilized in the column or fixed on a support"],"a":3},{"q":"The mobile phase consists of:","o":["The sample being separated and the solvent that moves it through the column","Only the packing material","Only the detector signal","Only a non-retained compound"],"a":0},{"q":"Which component leaves the column first?","o":["The component with higher affinity for the stationary phase","The component with higher affinity for the mobile phase","The component with the largest peak height","The component injected last"],"a":1},{"q":"In normal-phase chromatography, the stationary phase is polar. The mobile phase is:","o":["Polar, such as methanol","Water only","Non-polar, such as hexane","The same polarity as the stationary phase"],"a":2},{"q":"In reversed-phase chromatography, the stationary phase is non-polar. The mobile phase is:","o":["Non-polar, such as methanol","A solid, such as calcium carbonate","Non-polar, such as hexane","Polar, such as methanol"],"a":3},{"q":"Which of these is listed as a type of chromatography in the slides?","o":["Thin layer chromatography (TLC)","Potentiometry","Atomic absorption","Mass spectrometry"],"a":0},{"q":"In HPLC, which part moves the mobile phase from the solvent reservoir through the system?","o":["The detector","The pump","The recorder","The injector"],"a":1},{"q":"On a chromatogram, what is plotted on the x-axis?","o":["Wavelength","Absorbance of the blank","Retention time","Detector response"],"a":2},{"q":"Which of these is NOT one of the system suitability parameters in the slides?","o":["Resolution (Rs)","Capacity factor (K')","Number of theoretical plates (N)","λmax (wavelength of maximum absorbance)"],"a":3},{"q":"The accepted resolution between two peaks is:","o":["1.5 or greater","Between 5,000 and 8,000","Exactly 1.0","0.5 or less"],"a":0},{"q":"Resolution (Rs) is calculated as:","o":["2 (WA + WB) ÷ (TRB − TRA)","2 (TRB − TRA) ÷ (WA + WB)","(TRB − TRA) ÷ (WA + WB)","16 (TR ÷ W)<sup>2</sup>"],"a":1},{"q":"With TRA = 8 cm, TRB = 11.3 cm, WA = 1.3 cm and WB = 1.4 cm, the resolution Rs is:","o":["3.30","1.73","2.44","0.79"],"a":2},{"q":"The capacity factor K' is calculated as:","o":["TR ÷ TM","(TR − TM) × TM","TM ÷ (TR − TM)","(TR − TM) ÷ TM"],"a":3},{"q":"With TRA = 8 cm and TM = 3.5 cm, the capacity factor K'A is:","o":["1.29","0.79","1.73","2.23"],"a":0},{"q":"The selectivity factor α is calculated as:","o":["K'A ÷ K'B","K'B ÷ K'A","TRA ÷ TRB","(TRB − TRA) ÷ TM"],"a":1},{"q":"With K'A = 1.29 and K'B = 2.23, the selectivity factor α is:","o":["3.52","1.29","1.73","0.58"],"a":2},{"q":"A tailing factor T equal to 1 means:","o":["The column has no theoretical plates","Resolution is zero","Severe tailing of the peak","Complete (ideal) symmetry of the peak"],"a":3},{"q":"Tailing describes a peak whose:","o":["Tail portion is wider than its front portion","Peak is perfectly symmetrical","Retention time is zero","Front portion is wider than its tail"],"a":0},{"q":"For peak A, W0.05 = 1.1 cm and d = 0.7 cm. The tailing factor is:","o":["0.18","0.79","1.57","1.10"],"a":1},{"q":"For peak A, with TR = 8 cm and W = 1.3 cm, the number of theoretical plates N = 16 (TR ÷ W)<sup>2</sup> is:","o":["About 1,024","About 7.5","About 606","About 1,042"],"a":2},{"q":"A typical number of theoretical plates for an HPLC column is:","o":["Between 100,000 and 200,000","Between 1 and 10","Between 50 and 80","Between 5,000 and 8,000"],"a":3},{"q":"A high capacity factor (K') value means:","o":["The sample is highly retained on the column","The sample elutes with the solvent front","The detector is switched off","The peaks are perfectly symmetrical"],"a":0},{"q":"What is the hold-up (dead) time t<sub>0</sub> in chromatography?","o":["The time needed to heat the column to the working temperature","The elution time of a non-retained compound that has no affinity for the stationary phase and travels with the solvent front","The time a compound stays on the column after the mobile phase is switched off","The retention time of the most strongly retained analyte"],"a":1}];
+const L4 = 'ABCD';
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmt = sec => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+let CFG = { n: 20, order: 'dev', shuf: false };
+try { Object.assign(CFG, JSON.parse(localStorage.getItem('pa314cfg') || '{}')); } catch {}
+let X = { on: false };
+function saveCfg() { try { localStorage.setItem('pa314cfg', JSON.stringify(CFG)); } catch {} }
+function paintSetup() {
+  CFG.n = Math.max(1, Math.min(70, CFG.n | 0));
+  $('cVal').textContent = CFG.n; $('cRange').value = CFG.n;
+  $('cChips').innerHTML = [5, 10, 15, 20, 30, 50, 70].map(v => `<button class="chip ${v === CFG.n ? 'on' : ''}" data-v="${v}">${v === 70 ? 'الكل 70' : v}</button>`).join('');
+  document.querySelectorAll('.ord').forEach(o => o.classList.toggle('on', o.dataset.o === CFG.order));
+  $('tShuf').classList.toggle('on', CFG.shuf);
+  saveCfg();
+}
+$('cMinus').onclick = () => { CFG.n--; paintSetup(); };
+$('cPlus').onclick = () => { CFG.n++; paintSetup(); };
+$('cRange').oninput = e => { CFG.n = +e.target.value; paintSetup(); };
+$('cChips').onclick = e => { const c = e.target.closest('.chip'); if (c) { CFG.n = +c.dataset.v; paintSetup(); } };
+document.querySelectorAll('.ord').forEach(o => o.onclick = () => { CFG.order = o.dataset.o; paintSetup(); });
+$('tShuf').onclick = () => { CFG.shuf = !CFG.shuf; paintSetup(); };
+
+function exModal(ic, t, p, ok, no) {
+  return new Promise(res => {
+    $('exMi').textContent = ic; $('exMt').textContent = t; $('exMp').innerHTML = p;
+    $('exMok').textContent = ok; $('exMno').textContent = no || ''; $('exMno').classList.toggle('hidden', !no);
+    $('exM').classList.add('on');
+    $('exMok').onclick = () => { $('exM').classList.remove('on'); res(true); };
+    $('exMno').onclick = () => { $('exM').classList.remove('on'); res(false); };
+  });
+}
+function paintFlow() {
+  const name = { dev: '🔬 الجهاز', sheet: '📝 الشيت' };
+  $('fSteps').innerHTML = X.parts.map((p, i) => (i ? '<span class="fline"></span>' : '') + `<span class="fs ${X.idx === i ? 'on' : X.idx > i ? 'done' : ''}"><i>${X.idx > i ? '✓' : i + 1}</i>${name[p]}</span>`).join('');
+  $('fSubmitDev').classList.toggle('hidden', X.cur !== 'dev');
+}
+function startExam() {
+  const picks = shuffle(BANK.map((_, i) => i)).slice(0, CFG.n);
+  X = { on: true, parts: CFG.order === 'dev' ? ['dev', 'sheet'] : ['sheet', 'dev'], idx: -1, cur: null, t0: Date.now(),
+    qs: picks.map(i => ({ i, ord: CFG.shuf ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3] })), ans: {}, dev: null, sheetSec: 0 };
+  document.body.classList.add('flow');
+  $('exResult').classList.add('hidden'); $('exSetup').classList.add('hidden');
+  nextPart(true);
+}
+async function nextPart(first) {
+  if (!first && X.cur === 'sheet') X.sheetSec = Math.round((Date.now() - X.ts) / 1000);
+  X.idx++; document.querySelectorAll('.toast').forEach(t => t.classList.remove('on'));
+  if (X.idx >= X.parts.length) return finishAll();
+  const p = X.parts[X.idx];
+  if (!first) {
+    paintFlow();
+    await exModal('✅', 'الجزء ده خلص', p === 'dev' ? 'دلوقتي <b>الجزء العملي على الجهاز</b>: قيس الـ KMnO₄ عند الخمس أطوال موجية وحدد λ<sub>max</sub> من غير مساعدة.' : `دلوقتي <b>شيت الأسئلة</b>: ${X.qs.length} سؤال MCQ.`, 'يلا ←');
+  }
+  X.cur = p; paintFlow();
+  if (p === 'dev') { showTab('sim'); reset('exam'); scrollTo({ top: 0, behavior: 'smooth' }); }
+  else { showTab('exam'); X.ts = Date.now(); renderSheet(); $('exSheet').classList.remove('hidden'); scrollTo({ top: 0, behavior: 'smooth' }); }
+}
+function optHTML(q, k, cls) {
+  const b = BANK[q.i]; const oi = q.ord[k];
+  return `<div class="op ${cls || ''}" data-k="${k}"><span class="bb">${L4[k]}</span><span>${b.o[oi]}</span></div>`;
+}
+function renderSheet() {
+  $('pMeta').innerHTML = `${X.qs.length} Questions<br>${new Date().toLocaleDateString('en-GB')}`;
+  $('qList').innerHTML = X.qs.map((q, n) => `<div class="qq" id="qq${n}" data-n="${n}"><div class="qt"><span class="qn">${n + 1}.</span><span>${BANK[q.i].q}</span></div><div class="opts">${[0, 1, 2, 3].map(k => optHTML(q, k, X.ans[n] === k ? 'sel' : '')).join('')}</div></div>`).join('');
+  paintSheetBar();
+}
+function paintSheetBar() {
+  const c = Object.keys(X.ans).length, N = X.qs.length;
+  $('sCnt').textContent = `جاوبت ${c} من ${N}`; $('sTrk').style.width = (c / N * 100) + '%';
+  $('qNav').innerHTML = X.qs.map((_, n) => `<a class="${X.ans[n] != null ? 'on' : ''}" data-n="${n}">${n + 1}</a>`).join('');
+}
+$('qList').addEventListener('click', e => {
+  const op = e.target.closest('.op'); if (!op || X.cur !== 'sheet') return;
+  const n = +op.closest('.qq').dataset.n, k = +op.dataset.k;
+  X.ans[n] = k; tap(true);
+  op.parentElement.querySelectorAll('.op').forEach(o => o.classList.toggle('sel', o === op));
+  paintSheetBar();
+});
+function jump(nav, pre) { return e => { const a = e.target.closest('a'); if (a) $(pre + a.dataset.n).scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }
+$('qNav').addEventListener('click', jump('qNav', 'qq'));
+function tap() { try { navigator.vibrate && navigator.vibrate(8); } catch {} }
+$('sSubmit').onclick = async () => {
+  const left = X.qs.length - Object.keys(X.ans).length;
+  if (left) { const first = X.qs.findIndex((_, n) => X.ans[n] == null); const go = await exModal('⚠️', `فاضل ${left} سؤال من غير إجابة`, 'لو سلّمت دلوقتي هيتحسبوا غلط.', 'سلّم برضه', 'ارجع أكمّل'); if (!go) { $('qq' + first).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; } }
+  else if (!await exModal('📝', 'متأكد إنك عايز تسلّم الشيت؟', 'بعد التسليم مش هتقدر تغيّر إجاباتك.', 'سلّم', 'لسه')) return;
+  $('exSheet').classList.add('hidden'); nextPart();
+};
+$('fSubmitDev').onclick = async () => {
+  if (X.cur !== 'dev' || s.done) return;
+  const got = LIST.filter(l => s.table[l]).length;
+  if (got < 5 || s.lmax == null) { if (!await exModal('⚠️', 'لسه ما خلصتش التجربة', `سجّلت ${got} من 5 قرايات${s.lmax == null ? ' ولسه ما حددتش λ<sub>max</sub>' : ''}. اللي ناقص هيتحسب عليك.`, 'سلّم برضه', 'ارجع أكمّل')) return; }
+  finishExam();
+};
+$('fQuit').onclick = async () => {
+  if (!await exModal('🚪', 'تخرج من الامتحان؟', 'كل اللي عملته في الامتحان ده هيضيع.', 'اخرج', 'لا، هكمّل')) return;
+  endFlow(); showTab('exam'); $('exSheet').classList.add('hidden'); $('exResult').classList.add('hidden'); $('exSetup').classList.remove('hidden'); reset('guide');
+};
+function endFlow() { X.on = false; X.cur = null; document.body.classList.remove('flow'); }
+let RF = 'bad';
+function finishAll() {
+  const total = Math.round((Date.now() - X.t0) / 1000);
+  endFlow(); reset('guide'); showTab('exam');
+  const N = X.qs.length, right = X.qs.filter((q, n) => X.ans[n] != null && q.ord[X.ans[n]] === BANK[q.i].a).length;
+  const sp = Math.round(right / N * 100), dp = X.dev ? X.dev.score : 0, tot = Math.round((sp + dp) / 2);
+  X.right = right;
+  $('rTot').textContent = tot + '%'; $('rDev').textContent = dp + '%'; $('rSheet').textContent = `${right}/${N}`;
+  $('rEmoji').textContent = tot >= 85 ? '🏆' : tot >= 65 ? '👏' : tot >= 50 ? '🙂' : '💪';
+  $('rInfo').innerHTML = `الوقت الكلي: <b class="ltr">${fmt(total)}</b> · الجهاز: <b class="ltr">${fmt(X.dev ? X.dev.sec : 0)}</b> · الشيت: <b class="ltr">${fmt(X.sheetSec)}</b> (${sp}%)`;
+  const d = X.dev || { good: 0, lmax: null, mistakes: [] };
+  $('rDevInfo').innerHTML = `قرايات صح: <b>${d.good}/5</b> · λmax: <b>${d.lmax == null ? '—' : d.lmax + ' nm'}</b> ${d.lmax === 525 ? '<span class="okc">✓</span>' : '<span class="badc">(الصح 525 nm)</span>'}`;
+  $('rDevList').innerHTML = d.mistakes.length ? d.mistakes.map(m => `<li>${m}</li>`).join('') : '<li class="okc" style="list-style:none">مفيش ولا غلطة 👏</li>';
+  RF = right === N ? 'all' : 'bad'; paintReview();
+  $('exSetup').classList.add('hidden'); $('exSheet').classList.add('hidden'); $('exResult').classList.remove('hidden');
+  scrollTo({ top: 0, behavior: 'smooth' });
+}
+function paintReview() {
+  document.querySelectorAll('[data-rf]').forEach(b => b.classList.toggle('on', b.dataset.rf === RF));
+  const st = X.qs.map((q, n) => X.ans[n] == null ? 'skip' : q.ord[X.ans[n]] === BANK[q.i].a ? 'ok' : 'no');
+  $('rNav').innerHTML = X.qs.map((_, n) => `<a class="${st[n]}" data-n="${n}">${n + 1}</a>`).join('');
+  const show = X.qs.map((q, n) => n).filter(n => RF === 'all' || st[n] !== 'ok');
+  $('rList').innerHTML = show.length ? show.map(n => {
+    const q = X.qs[n], b = BANK[q.i], ck = q.ord.indexOf(b.a);
+    const badge = { ok: '<span class="qbadge ok">صح</span>', no: '<span class="qbadge no">غلط</span>', skip: '<span class="qbadge skip">ما اتجاوبش</span>' }[st[n]];
+    return `<div class="qq" id="rq${n}"><div class="qt"><span class="qn">${n + 1}.</span><span>${b.q}</span>${badge}</div><div class="opts">${[0, 1, 2, 3].map(k => optHTML(q, k, k === ck ? 'right' : k === X.ans[n] ? 'wrong' : '')).join('')}</div></div>`;
+  }).join('') : '<p style="text-align:center;font-family:Cairo;color:#15803d;font-weight:700;direction:rtl">كل إجاباتك صح 👏</p>';
+}
+document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { RF = b.dataset.rf; paintReview(); });
+$('rNav').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const el = $('rq' + a.dataset.n); if (!el) { RF = 'all'; paintReview(); } $('rq' + a.dataset.n).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+$('rAgain').onclick = startExam;
+$('rSet').onclick = () => { $('exResult').classList.add('hidden'); $('exSetup').classList.remove('hidden'); paintSetup(); scrollTo({ top: 0, behavior: 'smooth' }); };
+$('exStart').onclick = startExam;
+setInterval(() => { if (X.on) $('fTime').textContent = fmt(Math.round((Date.now() - X.t0) / 1000)); }, 1000);
+paintSetup();
+
+function fitView() { $('dev').setAttribute('viewBox', innerWidth < 640 ? '130 46 720 512' : '0 0 900 560'); }
+addEventListener('resize', fitView); fitView();
+reset('guide');
+</script>
+</body>
+</html>
