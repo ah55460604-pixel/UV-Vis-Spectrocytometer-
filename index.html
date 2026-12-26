@@ -1230,7 +1230,7 @@ async function labZoom(el) {
     document.querySelectorAll('.obj').forEach(x => x.style.pointerEvents = '');
     skipWalk = true; startExam();
   });
-  $('inTrain').onclick = () => walk('dev', 'ماشي ناحية الجهاز…', () => { showTab('sim'); reset('guide'); scrollTo(0, 0); });
+  $('inTrain').onclick = () => { showTab('sim'); reset('guide'); scrollTo(0, 0); closeIntro(); };
 })();
 
 let hist = [];
