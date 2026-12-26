@@ -122,12 +122,28 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:700 13px 'Cairo';cursor:pointer;color:var(--soft)}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .orders{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ord{border:2px solid var(--line);background:#fff;border-radius:18px;padding:14px;cursor:pointer;text-align:center;transition:all .2s;font-family:'Cairo'}
-.ord .fl{display:flex;align-items:center;justify-content:center;gap:8px;font-size:26px}
-.ord .fl span{font-size:14px;color:var(--soft)}
-.ord b{display:block;font:800 15px 'Cairo';margin-top:8px;color:var(--ink)}
-.ord small{color:var(--soft);font-size:12px}
-.ord.on{border-color:#7c3aed;background:#faf7ff;box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+.ord{position:relative;border:2px solid var(--line);background:linear-gradient(180deg,#fff,#f7f4ee);border-radius:20px;padding:12px 10px 10px;cursor:pointer;text-align:center;transition:transform .25s,box-shadow .25s,border-color .25s,opacity .25s,filter .25s;font-family:'Cairo';overflow:hidden}
+.ord:active{transform:scale(.97)}
+.otag{display:inline-block;font:800 13.5px 'Cairo';padding:6px 12px;border-radius:99px;background:#ece7f8;color:#5b21b6;transition:all .25s;white-space:nowrap}
+.oart{position:relative;margin:8px auto 4px;max-width:200px;overflow:hidden;border-radius:12px}
+.oart svg{direction:ltr;display:block;width:100%;height:auto}
+.shine{position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+.ord[data-o=sheet] .shine{animation-delay:1.7s}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.ord small{display:block;color:var(--soft);font-size:12px;font-weight:700}
+.ord.on{border-color:#7c3aed;background:linear-gradient(180deg,#fbf8ff,#f1eaff);box-shadow:0 0 0 4px rgba(124,58,237,.16),0 18px 30px -18px rgba(124,58,237,.7);transform:translateY(-3px)}
+.ord.on .otag{background:linear-gradient(135deg,#7c3aed,#a21caf);color:#fff;box-shadow:0 6px 14px -6px #7c3aed}
+.ord.on .oart{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 0 rgba(168,85,247,0))}50%{filter:drop-shadow(0 0 12px rgba(168,85,247,.75))}}
+.orders:has(.ord.on) .ord:not(.on){opacity:.78;filter:saturate(.7)}
+.ord:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,#fff 0%,rgba(255,255,255,.9) 25%,rgba(233,213,255,.6) 50%,transparent 75%);opacity:0;pointer-events:none;z-index:2}
+.orders.reveal .ord{animation:flashIn 1s cubic-bezier(.2,.9,.3,1) both}
+.orders.reveal .ord:before{animation:burst 1s ease-out both}
+.orders.reveal .ord[data-o=sheet],.orders.reveal .ord[data-o=sheet]:before{animation-delay:.28s}
+@keyframes flashIn{0%{opacity:0;transform:scale(.82);filter:brightness(2.6) blur(5px)}40%{opacity:1;filter:brightness(1.6) blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes burst{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.trainbtn{width:100%;padding:14px;font-size:15.5px;border-radius:16px;background:linear-gradient(135deg,#4c1d95,#6d28d9);color:#fff;margin-top:-4px}
+.trainbtn small{display:block;font-weight:600;color:#ddd6fe;font-size:12px}
 .tgl{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font:700 14px 'Cairo'}
 .tgl small{display:block;font-weight:600;color:var(--soft);font-size:12px}
 .sw{width:46px;height:28px;border-radius:99px;background:#d6d1c6;position:relative;transition:.2s;flex:none}
@@ -167,7 +183,7 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
 .qnav a.on{background:#1d2430;color:#fff;border-color:#1d2430}
 .qnav a.ok{background:#15803d;color:#fff;border-color:#15803d}.qnav a.no{background:#b91c1c;color:#fff;border-color:#b91c1c}.qnav a.skip{background:#f59e0b;color:#fff;border-color:#f59e0b}
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media (max-width:640px){.flowbar{flex-wrap:nowrap;gap:6px;padding:8px}.fs{padding:4px 8px;font-size:12px;gap:4px}.fs i{width:18px;height:18px}.fline{display:none}.ftime{font-size:11px;padding:4px 7px}#fSubmitDev,#fQuit{padding:6px 9px!important;font-size:12px}.qq{scroll-margin-top:70px}.rgrid{grid-template-columns:1fr 1fr}.rgrid .tot{grid-column:1/-1}.paper{padding:20px 14px 14px}.paper:before{display:none}.opts{margin-left:0}.orders{grid-template-columns:1fr}}
+@media (max-width:640px){.flowbar{flex-wrap:nowrap;gap:6px;padding:8px}.fs{padding:4px 8px;font-size:12px;gap:4px}.fs i{width:18px;height:18px}.fline{display:none}.ftime{font-size:11px;padding:4px 7px}#fSubmitDev,#fQuit{padding:6px 9px!important;font-size:12px}.qq{scroll-margin-top:70px}.rgrid{grid-template-columns:1fr 1fr}.rgrid .tot{grid-column:1/-1}.paper{padding:20px 14px 14px}.paper:before{display:none}.opts{margin-left:0}.orders{gap:8px}.otag{font-size:12px;padding:5px 9px}.ord{padding:10px 6px 8px}.ord small{font-size:11px}}
 .rc{border-radius:18px;padding:16px;background:#fff;border:1px solid var(--line);text-align:center}
 .rc .v{font:800 34px 'Fraunces',serif;line-height:1.1;color:var(--ink)}
 .rc small{display:block;color:var(--soft);font:700 12px 'Cairo';margin-top:4px}
@@ -183,7 +199,7 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
 .chart svg.placing{cursor:crosshair}
 .plothint{background:#fff7e6;border:1px solid #fde3b0;color:#92400e;border-radius:12px;padding:8px 12px;font:700 13.5px/1.7 'Cairo';margin-bottom:8px}
 .plothint b{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
-#intro{position:fixed;inset:0;z-index:100;background:#0f0c18;color:#fff;overflow:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:#0f0c18;color:#fff;overflow:hidden;overflow:clip}
 #intro.gone{display:none}
 #intro .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 16px;transition:opacity .5s}
 #intro .st.hide{opacity:0;pointer-events:none}
@@ -232,6 +248,14 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
 @keyframes fin{from{opacity:0}}
 @keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-7px) rotate(.25deg)}}
 @media (prefers-reduced-motion:reduce){.leaf,.dscene,#walk .cam{transition:none!important}}
+.snav{display:flex;gap:8px;margin-top:12px}
+.snav .btn{flex:1;padding:10px 8px;font-size:13.5px}
+.miniStep{display:none;align-items:center;gap:8px}
+@media (max-width:980px){.miniStep.on{display:flex}}
+.miniStep .mt{flex:1;min-width:0}
+.miniStep button{flex:none;width:38px;height:38px;border-radius:11px;border:0;background:rgba(255,255,255,.12);color:#fff;font:800 18px 'Cairo';cursor:pointer}
+.miniStep button:active{transform:scale(.94)}
+.miniStep button[disabled]{opacity:.3}
 </style>
 </head>
 <body>
@@ -405,6 +429,11 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
           </div>
         </div>
         <p class="note" style="margin:10px 4px 0">💡 المكبس اللي قدام تحت: اسحبه لتحت أو دوس عليه، وكل تكة بتنقل الحامل مكان. اسحبه لفوق عشان يرجع. دوس على الزراير اللي على الجهاز نفسه. الكوفيت: اختاره من تحت، وبعدين دوس على مكان فاضي في الحامل والغطا مفتوح. ولو دوست على كوفيت جوه الحامل بيرجع مكانه.</p>
+        <div class="card pad" id="tblCard" style="margin-top:16px">
+          <div class="h2"><span>📝 جدول القرايات</span><button class="btn light" id="btnRec" style="padding:7px 12px;font-size:13px">سجّل القراية</button></div>
+          <table><thead><tr><th>λ (nm)</th><th>A (Abs)</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+          <p class="note" style="margin:6px 0 0">القراية بتتسجل لوحدها أول ما تطلع على الشاشة. الزرار لو عايز تسجلها تاني.</p>
+        </div>
         <div class="card pad chart" id="chartCard" style="margin-top:16px">
           <div class="h2"><span>📈 الجراف (A ضد λ)</span><span style="display:flex;gap:6px;align-items:center"><button class="btn light hidden" id="btnAuto" style="padding:6px 10px;font-size:12.5px">⏭ حطها لوحدها</button><span id="lmaxTxt" class="pill" style="background:#f3eefe;color:var(--acc);border-color:#e4d8fb">λmax = ?</span></span></div>
           <div id="plotHint" class="plothint hidden"></div>
@@ -422,6 +451,7 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
           <div id="guideBox">
             <div class="step"><div class="n" id="stN">الخطوة 1</div><div class="t" id="stT"></div><div class="h" id="stH"></div></div>
             <div class="prog"><i id="stP"></i></div>
+            <div class="snav"><button class="btn light" id="stPrev">→ الخطوة اللي فاتت</button><button class="btn acc" id="stNext">الخطوة الجاية ←</button></div>
           </div>
           <div id="examBox" class="hidden">
             <div class="step"><div class="t">اعمل التجربة كلها لوحدك من غير مساعدة</div><div class="h">قيس الـ KMnO₄ عند 475 و 500 و 525 و 550 و 575 nm، وبعدين حدد λ<sub>max</sub> من الجراف. كل غلطة بتتحسب.</div></div>
@@ -437,10 +467,6 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
           </div>
         </div>
 
-        <div class="card pad">
-          <div class="h2"><span>📝 جدول القرايات</span><button class="btn acc" id="btnRec" style="padding:8px 12px">سجّل القراية</button></div>
-          <table><thead><tr><th>λ (nm)</th><th>A (Abs)</th><th></th></tr></thead><tbody id="tb"></tbody></table>
-        </div>
 
       </div>
     </div>
@@ -522,9 +548,9 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
       </div>
       <div class="card pad">
         <div class="lbl"><span>🔀 ترتيب الامتحان</span></div>
-        <div class="orders">
-          <div class="ord" data-o="dev"><div class="fl">🔬<span>←</span>📝</div><b>الجهاز الأول</b><small>وبعدين الشيت</small></div>
-          <div class="ord" data-o="sheet"><div class="fl">📝<span>←</span>🔬</div><b>الشيت الأول</b><small>وبعدين الجهاز</small></div>
+        <div class="orders" id="ordBox">
+          <div class="ord" data-o="dev"><div class="otag">ابدأ بالجهاز الأول</div><div class="oart"><svg viewBox="0 0 220 150"><ellipse cx="110" cy="138" rx="92" ry="8" fill="#000" opacity=".12"/><rect x="14" y="36" width="192" height="96" rx="14" fill="#f6f5f1" stroke="#cfd3da" stroke-width="3"/><rect x="28" y="48" width="74" height="74" rx="6" fill="#c9ced6"/><rect x="35" y="55" width="60" height="22" rx="3" fill="#2747d1"/><text x="88" y="71" font-size="10" font-weight="700" fill="#eaf1ff" text-anchor="end" font-family="JetBrains Mono">0.549</text><g fill="#f4f4f4"><rect x="36" y="84" width="11" height="8" rx="2"/><rect x="51" y="84" width="11" height="8" rx="2"/><rect x="66" y="84" width="11" height="8" rx="2"/><rect x="81" y="84" width="11" height="8" rx="2"/><rect x="36" y="97" width="11" height="8" rx="2"/><rect x="51" y="97" width="11" height="8" rx="2"/><rect x="66" y="97" width="11" height="8" rx="2"/><rect x="81" y="97" width="11" height="8" rx="2"/></g><circle cx="65" cy="114" r="4" fill="#22b14c"/><rect x="112" y="50" width="82" height="60" rx="6" fill="#121418"/><rect x="14" y="126" width="192" height="8" rx="3" fill="#1c1f25"/><circle cx="153" cy="138" r="5" fill="#2a2d33"/></svg><i class="shine"></i></div><small>🔬 الجهاز ← 📝 الشيت</small></div>
+          <div class="ord" data-o="sheet"><div class="otag">ابدأ بالشيت الأول</div><div class="oart"><svg viewBox="0 0 220 150"><ellipse cx="110" cy="140" rx="70" ry="7" fill="#000" opacity=".12"/><g transform="rotate(-4 110 78)"><rect x="52" y="10" width="116" height="128" rx="8" fill="#a16a3e"/><rect x="60" y="20" width="100" height="112" rx="2" fill="#fffefb"/><rect x="92" y="4" width="36" height="14" rx="4" fill="#9aa3ad"/><rect x="68" y="28" width="60" height="5" rx="2" fill="#1d2430"/><g fill="#d8d3c8"><rect x="68" y="42" width="80" height="4" rx="2"/><rect x="68" y="76" width="74" height="4" rx="2"/><rect x="68" y="110" width="78" height="4" rx="2"/></g><g fill="none" stroke="#8a8f98" stroke-width="1.4"><circle cx="73" cy="56" r="4"/><circle cx="73" cy="66" r="4"/><circle cx="73" cy="90" r="4"/><circle cx="73" cy="100" r="4"/><circle cx="73" cy="124" r="4"/></g><circle cx="73" cy="66" r="4" fill="#1d2430"/><circle cx="73" cy="90" r="4" fill="#1d2430"/><g fill="#e5e0d5"><rect x="82" y="54" width="50" height="4" rx="2"/><rect x="82" y="64" width="40" height="4" rx="2"/><rect x="82" y="88" width="46" height="4" rx="2"/><rect x="82" y="98" width="36" height="4" rx="2"/><rect x="82" y="122" width="44" height="4" rx="2"/></g></g><rect x="150" y="70" width="56" height="7" rx="3.5" fill="#7c3aed" transform="rotate(38 178 73)"/></svg><i class="shine"></i></div><small>📝 الشيت ← 🔬 الجهاز</small></div>
         </div>
       </div>
       <div class="card pad">
@@ -845,7 +871,7 @@ function steps() {
       { L, t: 'خلي الـ Blank في مسار الضوء', h: 'لو الـ KMnO₄ هي اللي في مسار الضوء، زق المكبس لجوه لحد الآخر (اسحبه لفوق).', hl: ['g-rod'], ok: () => (beamItem() === 'blank' && s.lambda === L) || (zeroOK() && s.lambda === L) },
       { L, t: 'صفّر الجهاز على الـ Blank (ZERO)', h: 'الشاشة لازم تقرا 0.000. التصفير بيتعمل تاني مع كل طول موجي جديد.', hl: ['k-zero'], ok: () => zeroOK() && s.lambda === L },
       { L, t: 'اسحب المكبس لحد تاني تكة', h: 'المكبس اللي قدام تحت: اسحبه لتحت أو دوس عليه. مع تاني تكة الـ KMnO₄ بيدخل مسار الضوء والجهاز يطلع القراية.', hl: ['g-rod'], ok: () => (beamItem() === 'kmno4' && zeroOK() && s.lambda === L) || !!s.table[L] },
-      { L, t: `سجّل القراية عند ${L} nm`, h: 'اقرا الرقم من الشاشة ودوس "سجّل القراية".', hl: ['btnRec'], ok: () => !!s.table[L] },
+      { L, t: `القراية عند ${L} nm بتتسجل في الجدول`, h: 'بتتسجل لوحدها أول ما الرقم يطلع على الشاشة. تقدر تدوس "سجّل القراية" لو عايز تسجلها بنفسك.', hl: ['tblCard'], ok: () => !!s.table[L] },
       { L, t: 'حط النقطة على الجراف بإيدك (اختياري)', h: `دوس على الجراف عند λ = ${L} والـ A اللي سجلتها. لو مش عايز، دوس "حطها لوحدها" أو كمّل الخطوة الجاية عادي.`, hl: ['chart'], ok: () => !!s.plot[L] }
     );
   });
@@ -862,10 +888,14 @@ function renderGuide() {
   if (s.mode !== 'guide') return;
   const st = curStep();
   $('stP').style.width = (stepI / STEPS.length * 100) + '%';
-  if (!st) { $('miniStep').innerHTML = `<b>خلصت ✓</b>λmax = ${s.lmax} nm`; $('stN').textContent = 'خلصت ✓'; $('stT').textContent = `🎉 برافو! λmax = ${s.lmax} nm`; $('stH').textContent = 'جرّب وضع الامتحان وأنت لوحدك.'; return; }
+  if (!hist[stepI]) hist[stepI] = snap();
+  $('stPrev').disabled = !hist.slice(0, stepI).some(Boolean);
+  $('stNext').disabled = !st || !!demo;
+  const mini = (b, t) => `<button data-sn="prev" ${$('stPrev').disabled ? 'disabled' : ''}>→</button><div class="mt"><b>${b}</b>${t}</div><button data-sn="next" ${$('stNext').disabled ? 'disabled' : ''}>←</button>`;
+  if (!st) { $('miniStep').innerHTML = mini('خلصت ✓', `λmax = ${s.lmax} nm`); $('stN').textContent = 'خلصت ✓'; $('stT').textContent = `🎉 برافو! λmax = ${s.lmax} nm`; $('stH').textContent = 'جرّب وضع الامتحان وأنت لوحدك.'; return; }
   $('stN').textContent = `الخطوة ${stepI + 1} من ${STEPS.length}` + (st.L ? ` · λ = ${st.L} nm` : '');
   $('stT').textContent = st.t; $('stH').textContent = st.h;
-  $('miniStep').innerHTML = `<b>الخطوة ${stepI + 1} من ${STEPS.length}${st.L ? ' · λ = ' + st.L + ' nm' : ''}</b>${st.t}`;
+  $('miniStep').innerHTML = mini(`الخطوة ${stepI + 1} من ${STEPS.length}${st.L ? ' · λ = ' + st.L + ' nm' : ''}`, st.t);
   const ids = typeof st.hl === 'function' ? st.hl() : st.hl;
   ids.forEach(id => {
     if (id.startsWith('cpt-')) { const e = document.querySelector(`.cpt[data-l="${id.slice(4)}"]`); if (e) e.classList.add('hl'); return; }
@@ -873,6 +903,7 @@ function renderGuide() {
   });
 }
 function after() {
+  autoRec();
   renderGuide();
   if (s.mode === 'exam') {
     $('mCount').textContent = s.mistakes.length;
@@ -893,7 +924,7 @@ function finishExam() {
 }
 setInterval(() => { if (s.mode === 'exam' && !s.done) { const t = Math.round((Date.now() - s.t0) / 1000); $('eTime').textContent = String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); } }, 1000);
 
-function reset(mode) { stopDemo(); s = fresh(mode || (s && s.mode)); stepI = 0; $('guideBox').classList.toggle('hidden', s.mode !== 'guide'); $('examBox').classList.toggle('hidden', s.mode !== 'exam'); document.querySelectorAll('.seg button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === s.mode)); renderDevice(); renderTable(); renderChart(); after(); }
+function reset(mode) { stopDemo(); s = fresh(mode || (s && s.mode)); stepI = 0; hist = []; if (typeof arT !== 'undefined') clearTimeout(arT); $('guideBox').classList.toggle('hidden', s.mode !== 'guide'); $('examBox').classList.toggle('hidden', s.mode !== 'exam'); document.querySelectorAll('.seg button[data-mode]').forEach(b => b.classList.toggle('on', b.dataset.mode === s.mode)); renderDevice(); renderTable(); renderChart(); after(); }
 
 let demo = null;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -957,7 +988,7 @@ $('btnDemo').onclick = runDemo; $('demoStop').onclick = () => { stopDemo(); };
 document.querySelectorAll('.seg button[data-mode]').forEach(b => b.onclick = () => reset(b.dataset.mode));
 $('resAgain').onclick = () => { $('resM').classList.remove('on'); reset('exam'); };
 $('resClose').onclick = () => $('resM').classList.remove('on');
-function showTab(t) { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); ['sim', 'steps', 'exam'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== t)); }
+function showTab(t) { if (t === 'exam' && !$('tab-exam').classList.contains('hidden') === false && !$('exSetup').classList.contains('hidden')) flashOrders(100); document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === t)); ['sim', 'steps', 'exam'].forEach(k => $('tab-' + k).classList.toggle('hidden', k !== t)); }
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 addEventListener('keydown', e => { if (demo || $('tab-sim').classList.contains('hidden')) return; if (/^[0-9]$/.test(e.key)) A.key(e.key); else if (e.key === 'Enter') A.key('enter'); else if (e.key === 'Backspace') A.key('del'); });
 
@@ -970,6 +1001,7 @@ let CFG = { n: 20, order: 'dev', shuf: false };
 try { Object.assign(CFG, JSON.parse(localStorage.getItem('pa314cfg') || '{}')); } catch {}
 let X = { on: false };
 function saveCfg() { try { localStorage.setItem('pa314cfg', JSON.stringify(CFG)); } catch {} }
+function flashOrders(d) { const o = $('ordBox'); o.classList.remove('reveal'); setTimeout(() => { void o.offsetWidth; o.classList.add('reveal'); }, d || 0); }
 function paintSetup() {
   CFG.n = Math.max(1, Math.min(70, CFG.n | 0));
   $('cVal').textContent = CFG.n; $('cRange').value = CFG.n;
@@ -1096,7 +1128,7 @@ function paintReview() {
 document.querySelectorAll('[data-rf]').forEach(b => b.onclick = () => { RF = b.dataset.rf; paintReview(); });
 $('rNav').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const el = $('rq' + a.dataset.n); if (!el) { RF = 'all'; paintReview(); } $('rq' + a.dataset.n).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 $('rAgain').onclick = startExam;
-$('rSet').onclick = () => { $('exResult').classList.add('hidden'); $('exSetup').classList.remove('hidden'); paintSetup(); scrollTo({ top: 0, behavior: 'smooth' }); };
+$('rSet').onclick = () => { $('exResult').classList.add('hidden'); $('exSetup').classList.remove('hidden'); paintSetup(); flashOrders(200); scrollTo({ top: 0, behavior: 'smooth' }); };
 $('exStart').onclick = startExam;
 setInterval(() => { if (X.on) $('fTime').textContent = fmt(Math.round((Date.now() - X.t0) / 1000)); }, 1000);
 paintSetup();
@@ -1129,15 +1161,61 @@ function closeIntro() {
 }
 (function initIntro() {
   document.body.style.overflow = 'hidden';
-  const tr = document.createElement('button'); tr.className = 'trn'; tr.id = 'inTrain'; tr.textContent = 'أو اتدرّب الأول على الجهاز بالخطوات ←';
+  const tr = document.createElement('button'); tr.className = 'btn trainbtn'; tr.id = 'inTrain'; tr.innerHTML = '🧭 تدريب بالخطوات على الجهاز <small>من غير امتحان، خطوة بخطوة</small>'; $('exSetup').appendChild(tr);
   $('inEnter').onclick = async () => {
     beep(520, .05); $('intro').classList.add('opening');
     await wait(RM ? 50 : 1500);
-    $('inSetup').appendChild($('exSetup')); $('inSetup').appendChild(tr); $('exSetup').classList.remove('hidden'); paintSetup();
+    $('inSetup').appendChild($('exSetup')); $('exSetup').classList.remove('hidden'); paintSetup(); flashOrders(350);
     document.querySelector('#intro .st1').classList.add('hide'); document.querySelector('#intro .st2').classList.remove('hide');
   };
   tr.onclick = () => walk('dev', 'ماشي ناحية الجهاز…', () => { showTab('sim'); reset('guide'); scrollTo(0, 0); });
 })();
+
+let hist = [];
+function snap() { const o = JSON.parse(JSON.stringify(s)); delete o._mt; o.busy = false; o.msg = ''; return o; }
+function restore(k) {
+  const o = JSON.parse(JSON.stringify(hist[k])); clearTimeout(s._mt); clearTimeout(arT);
+  s = o; s.t0 = Date.now(); stepI = k; hist.length = k + 1;
+  renderDevice(); renderTable(); renderChart(); after();
+}
+function stepPrev() { if (demo || s.mode !== 'guide') return; let j = stepI - 1; while (j >= 0 && !hist[j]) j--; if (j < 0) return; beep(500, .04); restore(j); }
+let stepping = false;
+async function stepNext() {
+  if (demo || stepping || s.mode !== 'guide') return;
+  const st = curStep(); if (!st) return;
+  stepping = true;
+  try { await doStep(stepI, st); } finally { stepping = false; after(); }
+}
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function doStep(i, st) {
+  const L = st.L;
+  if (i === 0) return A.lid();
+  if (i === 1) { if (!s.lid) A.lid(); A.pick('blank'); return A.slot(s.slots[0] ? s.slots.indexOf(null) : 0); }
+  if (i === 2) { if (!s.lid) A.lid(); A.pick('kmno4'); return A.slot(s.slots[2] ? s.slots.indexOf(null) : 2); }
+  if (i === 3) return A.lid();
+  if (L == null) { const b = LIST.reduce((a, c) => s.table[c].v > s.table[a].v ? c : a, LIST[0]); return A.lmax(b); }
+  const k = (i - 4) % 8;
+  if (s.lid && k < 7) A.lid();
+  if (k === 0) return A.key('go');
+  if (k === 1) { if (!s.input) await A.key('go'); if (!String(L).startsWith(s.buf)) s.buf = ''; for (const d of String(L).slice(s.buf.length)) { await A.key(d); await pause(90); } return; }
+  if (k === 2) { if (!s.input) { await A.key('go'); for (const d of String(L)) await A.key(d); } return A.key('enter'); }
+  if (k === 3) { const bi = s.slots.indexOf('blank'); while (s.pos > bi) { A.push(); await pause(120); } while (s.pos < bi) { A.pull(); await pause(120); } return; }
+  if (k === 4) { if (beamItem() !== 'blank') { const bi = s.slots.indexOf('blank'); while (s.pos !== bi) { s.pos > bi ? A.push() : A.pull(); await pause(120); } } return A.key('zero'); }
+  if (k === 5) { const ki = s.slots.indexOf('kmno4'); while (s.pos !== ki) { s.pos > ki ? A.push() : A.pull(); await pause(260); } return; }
+  if (k === 6) return A.record();
+  if (k === 7) return A.place(L, s.table[L].v);
+}
+let arT = null, arKey = '';
+function autoRec() {
+  const can = !s.busy && !s.lid && s.lambda != null && LIST.includes(s.lambda) && beamItem() === 'kmno4' && zeroOK() && !s.input;
+  const key = can ? s.lambda + '|' + s.zero.l + '|' + s.pos : '';
+  if (!can || s.table[s.lambda]) { if (!can) { clearTimeout(arT); arKey = ''; } return; }
+  if (key === arKey) return;
+  arKey = key; clearTimeout(arT);
+  arT = setTimeout(() => { arKey = ''; const ok2 = !s.busy && !s.lid && beamItem() === 'kmno4' && zeroOK() && !s.table[s.lambda]; if (ok2) A.record(); }, 1100);
+}
+$('stPrev').onclick = stepPrev; $('stNext').onclick = stepNext;
+$('miniStep').addEventListener('click', e => { const b = e.target.closest('[data-sn]'); if (!b || b.disabled) return; b.dataset.sn === 'prev' ? stepPrev() : stepNext(); });
 
 function fitView() { $('dev').setAttribute('viewBox', innerWidth < 640 ? '130 46 720 512' : '0 0 900 560'); }
 addEventListener('resize', fitView); fitView();
