@@ -382,12 +382,13 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
 .dpre{font:700 13px 'Cairo';color:#a7d7b9;letter-spacing:.3px}
 .dhand{font-size:28px;margin:2px 0 0;display:inline-block;animation:dPray 2.4s ease-in-out infinite}
 @keyframes dPray{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.qframe{margin:12px 0 4px;padding:16px 14px 14px;border-radius:20px;border:1px solid rgba(233,196,106,.45);background:linear-gradient(180deg,rgba(233,196,106,.08),rgba(233,196,106,.02));box-shadow:inset 0 0 0 4px rgba(7,42,33,.9),inset 0 0 0 5px rgba(233,196,106,.25)}
-.qhead{display:inline-block;font:700 14px 'Amiri',serif;color:#1c1405;background:linear-gradient(135deg,#f4d58d,#e9c46a);padding:3px 16px;border-radius:99px;margin-top:-30px;margin-bottom:8px;box-shadow:0 6px 14px -6px rgba(233,196,106,.8)}
+.qframe{margin:12px 0 18px;padding:14px 14px 16px;border-radius:20px;border:1px solid rgba(233,196,106,.45);background:linear-gradient(180deg,rgba(233,196,106,.08),rgba(233,196,106,.02));box-shadow:inset 0 0 0 4px rgba(7,42,33,.9),inset 0 0 0 5px rgba(233,196,106,.25)}
+.qhead{display:inline-block;font:700 14px 'Amiri',serif;color:#1c1405;background:linear-gradient(135deg,#f4d58d,#e9c46a);padding:3px 16px;border-radius:99px;margin-top:8px;margin-bottom:-28px;box-shadow:0 6px 14px -6px rgba(233,196,106,.8);opacity:0}
+#dua.on .qhead{animation:gUp .6s 2.3s forwards}
 .qtaawudh{font:400 15px/1.9 'Amiri Quran','Amiri',serif;color:#cfe7d8;margin-bottom:4px}
 .qline{white-space:nowrap;font:400 clamp(19px,5.4vw,28px)/1.95 'Amiri Quran','Amiri',serif;color:#fff8e6;opacity:0;transform:translateY(8px);filter:blur(3px)}
 #dua.on .qline{animation:qIn .8s cubic-bezier(.2,.9,.3,1) forwards}
-#dua.on .qline:nth-child(3){animation-delay:.35s}#dua.on .qline:nth-child(4){animation-delay:.95s}#dua.on .qline:nth-child(5){animation-delay:1.55s}#dua.on .qline:nth-child(6){animation-delay:2.15s}
+#dua.on .qline:nth-child(1){animation-delay:.35s}#dua.on .qline:nth-child(2){animation-delay:.95s}#dua.on .qline:nth-child(3){animation-delay:1.55s}#dua.on .qline:nth-child(4){animation-delay:2.15s}
 @keyframes qIn{to{opacity:1;transform:none;filter:none}}
 .an{display:inline-grid;place-items:center;min-width:27px;height:27px;margin:0 6px;padding:0 3px;border-radius:50%;font:700 14px/1 'Amiri',serif;color:#e9c46a;border:1.5px solid rgba(233,196,106,.75);box-shadow:inset 0 0 0 2px rgba(7,42,33,1),inset 0 0 0 3px rgba(233,196,106,.35);vertical-align:middle}
 .qref{font:600 12.5px 'Cairo';color:#a7d7b9;margin-top:4px;opacity:0}
@@ -440,13 +441,11 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
     <div class="dpre">قبل ما تبدأ الامتحان</div>
     <div class="dhand">🤲</div>
     <div class="qframe">
-      <div class="qhead">سورة طه</div>
-      <div class="qtaawudh">أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ</div>
-      <div class="qline">قَالَ رَبِّ اشْرَحْ لِي صَدْرِي <span class="an">٢٥</span></div>
+      <div class="qline">رَبِّ اشْرَحْ لِي صَدْرِي <span class="an">٢٥</span></div>
       <div class="qline">وَيَسِّرْ لِي أَمْرِي <span class="an">٢٦</span></div>
       <div class="qline">وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي <span class="an">٢٧</span></div>
       <div class="qline">يَفْقَهُوا قَوْلِي <span class="an">٢٨</span></div>
-      <div class="qref">[طه: ٢٥ – ٢٨]</div>
+      <div class="qhead">سورة طه</div>
     </div>
     <div class="dsep2"><i></i><b>✦</b><i></i></div>
     <div class="dlabel">دعاء التيسير</div>
