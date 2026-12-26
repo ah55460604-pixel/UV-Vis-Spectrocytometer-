@@ -1074,7 +1074,7 @@ async function nextPart(first) {
     await exModal('✅', 'الجزء ده خلص', p === 'dev' ? 'دلوقتي <b>الجزء العملي على الجهاز</b>: قيس الـ KMnO₄ عند الخمس أطوال موجية وحدد λ<sub>max</sub> من غير مساعدة.' : `دلوقتي <b>شيت الأسئلة</b>: ${X.qs.length} سؤال MCQ.`, 'يلا ←');
   }
   X.cur = p;
-  await walk(p, p === 'dev' ? 'ماشي ناحية الجهاز…' : 'رايح للشيت…', () => {
+  await (first ? walk.bind(null, p, p === 'dev' ? 'ماشي ناحية الجهاز…' : 'رايح للشيت…') : slideLR)(() => {
     paintFlow();
     if (p === 'dev') { showTab('sim'); reset('exam'); }
     else { showTab('exam'); X.ts = Date.now(); renderSheet(); $('exSheet').classList.remove('hidden'); }
@@ -1158,6 +1158,17 @@ setInterval(() => { if (X.on) $('fTime').textContent = fmt(Math.round((Date.now(
 paintSetup();
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function slideLR(during) {
+  const w = document.querySelector('.wrap'); document.documentElement.style.overflowX = 'hidden';
+  if (RM) { during(); return; }
+  w.style.transition = 'transform .45s cubic-bezier(.6,0,.4,1), opacity .45s'; w.style.transform = 'translateX(100vw)'; w.style.opacity = '.4';
+  await wait(460);
+  during();
+  w.style.transition = 'none'; w.style.transform = 'translateX(-100vw)'; void w.offsetWidth;
+  w.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s'; w.style.transform = 'translateX(0)'; w.style.opacity = '1';
+  await wait(520);
+  w.style.transition = ''; w.style.transform = ''; w.style.opacity = ''; document.documentElement.style.overflowX = '';
+}
 async function walk(target, txt, during) {
   if (skipWalk) { skipWalk = false; during(); closeIntro(); return; }
   closeIntro();
