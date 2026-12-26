@@ -948,5 +948,28 @@ function fitView() { $('dev').setAttribute('viewBox', innerWidth < 640 ? '130 46
 addEventListener('resize', fitView); fitView();
 reset('guide');
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const FB_CONFIG = {
+  apiKey: "AIzaSyCJqfG042jw_bA3L_6vdMYja11re16Cx48",
+  authDomain: "bioc209-exam.firebaseapp.com",
+  projectId: "bioc209-exam",
+  storageBucket: "bioc209-exam.firebasestorage.app",
+  messagingSenderId: "877329298616",
+  appId: "1:877329298616:web:17e96833f8c3bd257c704d"
+};
+(function () {
+  try {
+    if (!FB_CONFIG.apiKey || !window.firebase) return;
+    firebase.initializeApp(FB_CONFIG);
+    const inc = firebase.firestore.FieldValue.increment(1);
+    let first = false;
+    try { first = !localStorage.getItem('spv'); localStorage.setItem('spv', '1'); } catch {}
+    const d = { o: inc }; if (first) d.u = inc;
+    firebase.firestore().collection('spectro_stats').doc('visits').set(d, { merge: true }).catch(() => {});
+  } catch {}
+})();
+</script>
 </body>
 </html>
