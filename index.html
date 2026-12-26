@@ -178,9 +178,120 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
 .trans{text-align:center}
 .trans .ic{font-size:46px}
+
+.chart svg{touch-action:manipulation}
+.chart svg.placing{cursor:crosshair}
+.plothint{background:#fff7e6;border:1px solid #fde3b0;color:#92400e;border-radius:12px;padding:8px 12px;font:700 13.5px/1.7 'Cairo';margin-bottom:8px}
+.plothint b{font-family:'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate}
+#intro{position:fixed;inset:0;z-index:100;background:#0f0c18;color:#fff;overflow:hidden}
+#intro.gone{display:none}
+#intro .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px 16px;transition:opacity .5s}
+#intro .st.hide{opacity:0;pointer-events:none}
+.corr{position:absolute;inset:0;background:radial-gradient(900px 500px at 50% 42%,#3b2a63 0%,#1a1328 55%,#0b0911 100%)}
+.corr:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 80px)}
+.wel{position:relative;text-align:center;max-width:560px;animation:up .8s cubic-bezier(.2,.9,.3,1) both}
+.wel .hi{font:800 13px 'Cairo';letter-spacing:.5px;color:#d8b4fe;background:rgba(168,85,247,.15);border:1px solid rgba(216,180,254,.3);display:inline-block;padding:4px 12px;border-radius:99px}
+.wel h2{margin:10px 0 4px;font:800 clamp(24px,6vw,36px)/1.3 'Cairo'}
+.wel p{margin:0;color:#c9c2da;font-size:14.5px;line-height:1.9}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.dscene{position:relative;margin-top:34px;perspective:1100px;width:min(70vw,300px);aspect-ratio:300/430;transition:transform 1.5s cubic-bezier(.6,0,.2,1),opacity 1.3s ease;animation:up .9s .15s cubic-bezier(.2,.9,.3,1) both;max-height:46vh}
+.dsign{position:absolute;left:50%;top:-38px;transform:translateX(-50%);background:#14532d;color:#dcfce7;font:800 11px 'JetBrains Mono',monospace;letter-spacing:1.5px;padding:6px 12px;border-radius:6px;white-space:nowrap;box-shadow:0 0 18px rgba(34,197,94,.45);direction:ltr}
+.dframe{position:absolute;inset:0;border-radius:10px 10px 0 0;background:#3a3f48;padding:10px 10px 0;box-shadow:0 30px 60px -20px #000,inset 0 0 0 2px #50565f}
+.dlight{position:absolute;inset:10px 10px 0;background:radial-gradient(circle at 50% 40%,#fff 0%,#f3ecff 35%,#c4b5fd 70%,#7c3aed 100%);overflow:hidden}
+.dlight:before{content:"";position:absolute;left:12%;right:12%;bottom:24%;height:10%;background:#2b2f36;border-radius:3px;box-shadow:0 18px 0 -4px #d9d3c7}
+.dlight:after{content:"";position:absolute;left:30%;width:18%;bottom:34%;height:9%;background:#fff;border-radius:3px;box-shadow:inset 0 0 0 2px #cfd3da,30px 0 0 -2px #1c1f25}
+.leaf{position:absolute;top:10px;bottom:0;width:calc(50% - 10px);background:linear-gradient(180deg,#e9edf2,#c9cfd8);transition:transform 1.2s cubic-bezier(.65,0,.25,1);box-shadow:inset 0 0 0 1px #aab2bd;backface-visibility:hidden}
+.leaf.l{left:10px;transform-origin:left center;border-right:1px solid #9aa3ad}
+.leaf.r{right:10px;transform-origin:right center}
+.leaf .win{position:absolute;top:12%;left:22%;right:22%;height:26%;border-radius:6px;background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(196,181,253,.7));box-shadow:inset 0 0 0 3px #8a939e}
+.leaf .bar{position:absolute;top:52%;height:6%;width:12%;border-radius:4px;background:linear-gradient(180deg,#f5f5f5,#9aa3ad);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.leaf.l .bar{right:8%}.leaf.r .bar{left:8%}
+.leaf .kick{position:absolute;left:0;right:0;bottom:0;height:11%;background:repeating-linear-gradient(135deg,#facc15 0 10px,#1f2937 10px 20px);opacity:.85}
+.leaf .lab{position:absolute;top:42%;left:0;right:0;text-align:center;font:800 10px 'JetBrains Mono',monospace;color:#6b7280;letter-spacing:1px}
+#intro.opening .leaf.l{transform:rotateY(-105deg)}
+#intro.opening .leaf.r{transform:rotateY(105deg)}
+#intro.opening .dscene{transform:scale(3.4) translateY(6%);opacity:0;transition-delay:.35s}
+#intro.opening .wel,#intro.opening .enter{opacity:0;transform:translateY(-10px);transition:all .4s}
+.enter{position:relative;padding:15px 30px;font-size:17px;border-radius:16px;animation:up .9s .3s both}
+.enter:after{content:"";position:absolute;inset:-4px;border-radius:20px;border:2px solid rgba(192,132,252,.6);animation:ring 1.8s infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(.96)}100%{opacity:0;transform:scale(1.15)}}
+.st2{background:radial-gradient(1000px 600px at 50% 0%,#fdfbff,#f1ecf9 55%,#e9e3f1);color:var(--ink);justify-content:flex-start!important;overflow-y:auto}
+.st2 .in{width:100%;max-width:760px;margin:auto;display:grid;gap:14px;animation:up .7s cubic-bezier(.2,.9,.3,1) both}
+.st2 .in h3{margin:0;text-align:center;font:800 22px 'Cairo'}
+.st2 .in .sub{text-align:center;color:var(--soft);font-size:14px;margin-top:-8px}
+#intro #exSetup .hero{display:none}
+.trn{text-align:center;color:var(--acc);background:none;border:0;font:700 14px 'Cairo';cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:5px}
+#walk{position:fixed;inset:0;z-index:110;display:none;background:#e9e4da;overflow:hidden}
+#walk.on{display:block;animation:fin .25s ease both}
+#walk .cam{position:absolute;inset:0;transition:transform 1.5s cubic-bezier(.55,0,.25,1)}
+#walk .bob{position:absolute;inset:0}
+#walk.go .bob{animation:bob .38s ease-in-out 4 alternate}
+#walk svg{width:100%;height:100%;display:block}
+#walk.out{opacity:0;transition:opacity .45s}
+#walk .wtxt{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);background:rgba(31,26,46,.88);color:#fff;font:700 14px 'Cairo';padding:8px 16px;border-radius:99px;white-space:nowrap}
+@keyframes fin{from{opacity:0}}
+@keyframes bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-7px) rotate(.25deg)}}
+@media (prefers-reduced-motion:reduce){.leaf,.dscene,#walk .cam{transition:none!important}}
 </style>
 </head>
 <body>
+<div id="intro">
+  <div class="st st1">
+    <div class="corr"></div>
+    <div class="wel"><span class="hi">PA314 · Instrumental Analysis</span><h2>أهلاً بيك في معمل العملي 👋</h2><p>محاكاة امتحان العملي: جهاز الـ UV-Vis Spectrophotometer + شيت الأسئلة.<br>جاهز؟ ادخل المعمل.</p></div>
+    <div class="dscene"><div class="dsign">INSTRUMENTATION LAB</div><div class="dframe"><div class="dlight"></div></div>
+      <div class="leaf l"><div class="win"></div><div class="lab">PULL</div><div class="bar"></div><div class="kick"></div></div>
+      <div class="leaf r"><div class="win"></div><div class="lab">PUSH</div><div class="bar"></div><div class="kick"></div></div>
+    </div>
+    <button class="btn acc enter" id="inEnter">🚪 ادخل المعمل</button>
+  </div>
+  <div class="st st2 hide">
+    <div class="in" id="inSetup">
+      <h3>جهّز امتحانك 🎓</h3>
+      <div class="sub">اختار هتبدأ بإيه، وعدد أسئلة الشيت</div>
+    </div>
+  </div>
+</div>
+<div id="walk"><div class="cam" id="wCam"><div class="bob"><svg id="wSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f4ee"/><stop offset="1" stop-color="#e6e0d3"/></linearGradient>
+    <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c1b1"/><stop offset="1" stop-color="#a99f8c"/></linearGradient>
+    <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f48"/><stop offset="1" stop-color="#22262c"/></linearGradient>
+  </defs>
+  <rect width="1600" height="560" fill="url(#wl)"/>
+  <g stroke="#ddd6c8" stroke-width="2">
+    <line x1="0" y1="140" x2="1600" y2="140"/><line x1="0" y1="280" x2="1600" y2="280"/><line x1="0" y1="420" x2="1600" y2="420"/>
+  </g>
+  <rect x="560" y="20" width="480" height="16" rx="8" fill="#fff" opacity=".95"/><rect x="560" y="36" width="480" height="30" fill="#fffbea" opacity=".35"/>
+  <circle cx="1080" cy="150" r="42" fill="#fff" stroke="#3a3f48" stroke-width="6"/><line x1="1080" y1="150" x2="1080" y2="122" stroke="#3a3f48" stroke-width="5" stroke-linecap="round"/><line x1="1080" y1="150" x2="1100" y2="160" stroke="#3a3f48" stroke-width="4" stroke-linecap="round"/>
+  <rect x="520" y="110" width="120" height="160" rx="6" fill="#fff" stroke="#d8d0c0" stroke-width="3"/><rect x="520" y="110" width="120" height="34" rx="6" fill="#15803d"/><text x="580" y="133" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Cairo">SAFETY</text>
+  <rect x="540" y="160" width="80" height="8" rx="4" fill="#e5e0d5"/><rect x="540" y="180" width="64" height="8" rx="4" fill="#e5e0d5"/><rect x="540" y="200" width="72" height="8" rx="4" fill="#e5e0d5"/>
+  <rect x="700" y="90" width="230" height="150" rx="8" fill="#cfe7f5" stroke="#b9b1a2" stroke-width="8"/><line x1="815" y1="90" x2="815" y2="240" stroke="#b9b1a2" stroke-width="6"/>
+  <rect y="560" width="1600" height="340" fill="url(#fl)"/>
+  <g stroke="#b6ad9b" stroke-width="2" opacity=".8"><line x1="800" y1="560" x2="0" y2="900"/><line x1="800" y1="560" x2="400" y2="900"/><line x1="800" y1="560" x2="800" y2="900"/><line x1="800" y1="560" x2="1200" y2="900"/><line x1="800" y1="560" x2="1600" y2="900"/><line x1="0" y1="640" x2="1600" y2="640"/><line x1="0" y1="760" x2="1600" y2="760"/></g>
+  <polygon points="430,500 1170,500 1250,590 350,590" fill="url(#bt)"/>
+  <rect x="350" y="590" width="900" height="16" fill="#191c21"/>
+  <rect x="370" y="606" width="860" height="230" fill="#e7e2d7"/>
+  <g fill="#d6d0c3"><rect x="390" y="626" width="260" height="190" rx="6"/><rect x="670" y="626" width="260" height="190" rx="6"/><rect x="950" y="626" width="260" height="190" rx="6"/></g>
+  <g fill="#9aa3ad"><rect x="490" y="640" width="60" height="8" rx="4"/><rect x="770" y="640" width="60" height="8" rx="4"/><rect x="1050" y="640" width="60" height="8" rx="4"/></g>
+  <g id="wDev">
+    <rect x="610" y="420" width="220" height="110" rx="14" fill="#f6f5f1" stroke="#cfd3da" stroke-width="3"/>
+    <rect x="626" y="434" width="80" height="80" rx="6" fill="#c9ced6"/>
+    <rect x="634" y="442" width="64" height="24" rx="3" fill="#2747d1"/>
+    <g fill="#f4f4f4"><rect x="636" y="474" width="12" height="9" rx="2"/><rect x="652" y="474" width="12" height="9" rx="2"/><rect x="668" y="474" width="12" height="9" rx="2"/><rect x="684" y="474" width="12" height="9" rx="2"/><rect x="636" y="488" width="12" height="9" rx="2"/><rect x="652" y="488" width="12" height="9" rx="2"/><rect x="668" y="488" width="12" height="9" rx="2"/><rect x="684" y="488" width="12" height="9" rx="2"/></g>
+    <rect x="720" y="436" width="96" height="66" rx="6" fill="#121418"/>
+    <rect x="610" y="526" width="220" height="10" rx="4" fill="#1c1f25"/>
+  </g>
+  <g><path d="M864 492 h22 v14 l14 26 h-50 l14 -26z" fill="#fff" opacity=".8" stroke="#bfc4cc" stroke-width="2"/><path d="M853 526 l9-16 h26 l9 16z" fill="#7e1f86"/></g>
+  <g id="wPaper" transform="rotate(-6 1010 480)">
+    <rect x="940" y="440" width="140" height="80" rx="6" fill="#a16a3e"/>
+    <rect x="950" y="448" width="120" height="66" rx="2" fill="#fff"/>
+    <rect x="990" y="434" width="40" height="14" rx="4" fill="#9aa3ad"/>
+    <g fill="#d8d3c8"><rect x="960" y="460" width="90" height="5" rx="2"/><rect x="960" y="472" width="70" height="5" rx="2"/><rect x="960" y="484" width="84" height="5" rx="2"/><rect x="960" y="496" width="60" height="5" rx="2"/></g>
+    <rect x="1050" y="470" width="50" height="6" rx="3" fill="#7c3aed" transform="rotate(30 1075 473)"/>
+  </g>
+  <g><rect x="1120" y="470" width="26" height="58" rx="6" fill="#e0f2fe" stroke="#93c5fd" stroke-width="2"/><rect x="1126" y="458" width="14" height="14" fill="#93c5fd"/></g>
+</svg></div></div><div class="wtxt" id="wTxt"></div></div>
 <div class="wrap">
   <header>
     <div class="brand">
@@ -294,6 +405,13 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
           </div>
         </div>
         <p class="note" style="margin:10px 4px 0">💡 المكبس اللي قدام تحت: اسحبه لتحت أو دوس عليه، وكل تكة بتنقل الحامل مكان. اسحبه لفوق عشان يرجع. دوس على الزراير اللي على الجهاز نفسه. الكوفيت: اختاره من تحت، وبعدين دوس على مكان فاضي في الحامل والغطا مفتوح. ولو دوست على كوفيت جوه الحامل بيرجع مكانه.</p>
+        <div class="card pad chart" id="chartCard" style="margin-top:16px">
+          <div class="h2"><span>📈 الجراف (A ضد λ)</span><span style="display:flex;gap:6px;align-items:center"><button class="btn light hidden" id="btnAuto" style="padding:6px 10px;font-size:12.5px">⏭ حطها لوحدها</button><span id="lmaxTxt" class="pill" style="background:#f3eefe;color:var(--acc);border-color:#e4d8fb">λmax = ?</span></span></div>
+          <div id="plotHint" class="plothint hidden"></div>
+          <svg id="chart" viewBox="0 0 560 340"></svg>
+          <p class="note" id="chartNote" style="margin:6px 0 0">بعد ما تسجل القراية، حط النقطة على الجراف بإيدك لو عايز. لو كمّلت من غيرها، هتتحط لوحدها. لما تخلص الخمسة، دوس على أعلى نقطة عشان تحدد λ<sub>max</sub>.</p>
+        </div>
+
       </div>
 
       <div style="display:grid;gap:16px">
@@ -324,11 +442,6 @@ input[type=range]{width:100%;accent-color:#7c3aed;margin:14px 0 6px}
           <table><thead><tr><th>λ (nm)</th><th>A (Abs)</th><th></th></tr></thead><tbody id="tb"></tbody></table>
         </div>
 
-        <div class="card pad chart">
-          <div class="h2"><span>📈 الجراف (A ضد λ)</span><span id="lmaxTxt" class="pill" style="background:#f3eefe;color:var(--acc);border-color:#e4d8fb">λmax = ?</span></div>
-          <svg id="chart" viewBox="0 0 520 320"></svg>
-          <p class="note" id="chartNote" style="margin:6px 0 0">النقط بتتحط لوحدها كل ما تسجل قراية. لما تخلص الخمسة، دوس على أعلى نقطة عشان تحدد λ<sub>max</sub>.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -483,7 +596,7 @@ const drift = l => 0.21 + 0.0007 * Math.abs(l - 500);
 let s;
 function fresh(mode) {
   return { mode: mode || 'guide', lid: false, slots: [null, null, null, null], pos: 0, lambda: null, input: false, buf: '', busy: false, zero: null,
-    table: {}, lmax: null, sel: null, mistakes: [], t0: Date.now(), done: false, msg: '' };
+    table: {}, plot: {}, miss: null, lmax: null, sel: null, mistakes: [], t0: Date.now(), done: false, msg: '' };
 }
 
 let actx = null;
@@ -607,15 +720,22 @@ function renderTable() {
   }).join('');
 }
 
+const CG = { W: 560, H: 340, L: 60, R: 20, T: 18, B: 48, x0: 460, x1: 590, y1: 1.3 };
+function pendingPlot() { return LIST.find(l => s.table[l] && !s.plot[l]); }
+function flushPlot() { let ch = false; LIST.forEach(l => { if (s.table[l] && !s.plot[l]) { s.plot[l] = 'auto'; ch = true; } }); if (ch) renderChart(); }
 function renderChart() {
-  const W = 520, H = 320, L = 56, R = 20, T = 18, B = 46, x0 = 460, x1 = 590, y1 = 1.3;
+  const { W, H, L, R, T, B, x0, x1, y1 } = CG;
   const X = l => L + (l - x0) / (x1 - x0) * (W - L - R), Y = a => H - B - a / y1 * (H - T - B);
   let h = '';
-  for (let a = 0; a <= 1.2001; a += 0.2) h += `<line x1="${L}" x2="${W - R}" y1="${Y(a)}" y2="${Y(a)}" stroke="#eee9df"/><text x="${L - 8}" y="${Y(a) + 4}" font-size="11" text-anchor="end" fill="#7b8190" font-family="JetBrains Mono">${a.toFixed(1)}</text>`;
-  LIST.forEach(l => h += `<line x1="${X(l)}" x2="${X(l)}" y1="${T}" y2="${H - B}" stroke="#f3efe7"/><text x="${X(l)}" y="${H - B + 18}" font-size="11.5" text-anchor="middle" fill="${s.lmax === l ? '#6d28d9' : '#7b8190'}" font-weight="${s.lmax === l ? 800 : 500}" font-family="JetBrains Mono">${l}</text>`);
+  for (let a = 0.1; a <= 1.2001; a += 0.2) h += `<line x1="${L}" x2="${W - R}" y1="${Y(a)}" y2="${Y(a)}" stroke="#f5f2ec"/>`;
+  for (let a = 0; a <= 1.2001; a += 0.2) h += `<line x1="${L}" x2="${W - R}" y1="${Y(a)}" y2="${Y(a)}" stroke="#e6e0d4"/><text x="${L - 8}" y="${Y(a) + 4}" font-size="13" text-anchor="end" fill="#7b8190" font-family="JetBrains Mono">${a.toFixed(1)}</text>`;
+  LIST.forEach(l => h += `<line x1="${X(l)}" x2="${X(l)}" y1="${T}" y2="${H - B}" stroke="#f3efe7"/><text x="${X(l)}" y="${H - B + 18}" font-size="13.5" text-anchor="middle" fill="${s.lmax === l ? '#6d28d9' : '#7b8190'}" font-weight="${s.lmax === l ? 800 : 500}" font-family="JetBrains Mono">${l}</text>`);
   h += `<line x1="${L}" x2="${L}" y1="${T - 6}" y2="${H - B}" stroke="#4b5563" stroke-width="1.5"/><line x1="${L}" x2="${W - R + 6}" y1="${H - B}" y2="${H - B}" stroke="#4b5563" stroke-width="1.5"/>`;
   h += `<text x="${L - 40}" y="${T + 4}" font-size="13" font-weight="800" fill="#374151" font-family="Cairo">A</text><text x="${W - R}" y="${H - 8}" font-size="14" font-weight="800" fill="#374151" text-anchor="end" font-family="Cairo">λ (nm)</text>`;
-  const pts = LIST.filter(l => s.table[l]).map(l => [X(l), Y(s.table[l].v), l]);
+  const pts = LIST.filter(l => s.table[l] && s.plot[l]).map(l => [X(l), Y(s.table[l].v), l]);
+  const pd = pendingPlot();
+  if (pd != null) h += `<line x1="${X(pd)}" x2="${X(pd)}" y1="${T}" y2="${H - B}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>`;
+  if (s.miss) h += `<g opacity=".85"><line x1="${s.miss[0] - 6}" y1="${s.miss[1] - 6}" x2="${s.miss[0] + 6}" y2="${s.miss[1] + 6}" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><line x1="${s.miss[0] + 6}" y1="${s.miss[1] - 6}" x2="${s.miss[0] - 6}" y2="${s.miss[1] + 6}" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></g>`;
   if (pts.length > 1) {
     let d = `M${pts[0][0]} ${pts[0][1]}`;
     for (let i = 0; i < pts.length - 1; i++) {
@@ -625,8 +745,13 @@ function renderChart() {
     h += `<path d="${d}" fill="none" stroke="url(#cg)" stroke-width="3" stroke-linecap="round"/>`;
   }
   if (s.lmax != null && s.table[s.lmax]) h += `<line x1="${X(s.lmax)}" x2="${X(s.lmax)}" y1="${Y(s.table[s.lmax].v)}" y2="${H - B}" stroke="#6d28d9" stroke-dasharray="5 5" stroke-width="1.6"/>`;
-  const all = LIST.every(l => s.table[l]);
+  const all = LIST.every(l => s.table[l] && s.plot[l]);
   pts.forEach(p => h += `<g class="cpt" data-l="${p[2]}" style="cursor:${all ? 'pointer' : 'default'}"><circle cx="${p[0]}" cy="${p[1]}" r="14" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="${s.lmax === p[2] ? 8 : 6}" fill="${s.lmax === p[2] ? '#6d28d9' : '#fff'}" stroke="#6d28d9" stroke-width="2.5"/></g>`);
+  h += `<g id="xh" class="hidden" pointer-events="none"><line id="xhv" stroke="#7c3aed" stroke-dasharray="3 3"/><line id="xhh" stroke="#7c3aed" stroke-dasharray="3 3"/><circle id="xhc" r="6" fill="#7c3aed" opacity=".35"/><rect id="xhb" rx="6" fill="#1f1a2e"/><text id="xht" font-size="12" fill="#fff" font-family="JetBrains Mono" font-weight="700"></text></g>`;
+  $('chart').classList.toggle('placing', pd != null);
+  $('btnAuto').classList.toggle('hidden', pd == null);
+  $('plotHint').classList.toggle('hidden', pd == null);
+  if (pd != null) $('plotHint').innerHTML = `✍️ حط النقطة بإيدك: دوس على الجراف عند <b>λ = ${pd}</b> و <b>A = ${s.table[pd].v.toFixed(3)}</b> — أو كمّل عادي وهتتحط لوحدها.`;
   $('chart').innerHTML = `<defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#c026d3"/></linearGradient></defs>` + h;
   $('lmaxTxt').textContent = 'λmax = ' + (s.lmax == null ? '?' : s.lmax + ' nm');
 }
@@ -637,6 +762,7 @@ function lcdMsg(m, big, ms = 1800) { s.msg = m; s.msgBig = big; renderLCD(); cle
 const A = {
   async key(k) {
     if (s.busy) return;
+    flushPlot();
     beep();
     if (k === 'nx') { toast('الزرار ده ما اتستخدمش في التجربة دي'); return; }
     if (k === 'go') { s.input = true; s.buf = ''; renderLCD(); after(); return; }
@@ -660,9 +786,9 @@ const A = {
       renderLCD(); after(); return;
     }
   },
-  lid() { if (s.busy) return; s.lid = !s.lid; if (!s.lid) s.sel = null; beep(700, .06); renderDevice(); after(); },
-  pull() { if (s.busy) return; if (s.pos < 3) { s.pos++; clickSnd(false); } renderDevice(); after(); },
-  push() { if (s.busy) return; if (s.pos > 0) { s.pos--; clickSnd(false); } renderDevice(); after(); },
+  lid() { if (s.busy) return; flushPlot(); s.lid = !s.lid; if (!s.lid) s.sel = null; beep(700, .06); renderDevice(); after(); },
+  pull() { if (s.busy) return; flushPlot(); if (s.pos < 3) { s.pos++; clickSnd(false); } renderDevice(); after(); },
+  push() { if (s.busy) return; flushPlot(); if (s.pos > 0) { s.pos--; clickSnd(false); } renderDevice(); after(); },
   pick(c) { if (s.slots.includes(c)) return; if (!s.lid) { toast('افتح الغطا الأول'); } s.sel = s.sel === c ? null : c; renderDevice(); },
   slot(k) {
     if (!s.lid) { toast('افتح الغطا الأول'); return; }
@@ -673,6 +799,7 @@ const A = {
   },
   record() {
     if (s.busy) return;
+    flushPlot();
     if (s.lambda == null) { toast('اختار الطول الموجي الأول', 'bad'); return; }
     if (!LIST.includes(s.lambda)) { toast('الطول الموجي ده مش من الخمسة المطلوبين', 'bad'); return; }
     if (s.lid) { toast('مينفعش تقرا والغطا مفتوح', 'bad'); mistake('حاولت تسجل والغطا مفتوح'); return; }
@@ -680,11 +807,20 @@ const A = {
     const ok = zeroOK();
     if (!ok && s.mode === 'guide') { toast(s.zero && s.zero.l === s.lambda ? 'التصفير مكانش على الـ Blank، صفّر تاني' : 'لازم تصفّر على الـ Blank عند الطول الموجي ده الأول', 'bad'); return; }
     if (!ok) mistake(`قراية ${s.lambda} nm اتاخدت من غير تصفير صح عند نفس الطول الموجي`);
-    s.table[s.lambda] = { v: Math.round(reading() * 1000) / 1000, ok };
+    s.table[s.lambda] = { v: Math.round(reading() * 1000) / 1000, ok }; delete s.plot[s.lambda]; s.miss = null;
     beep(1800, .07); toast(`✓ اتسجلت ${s.lambda} nm = ${s.table[s.lambda].v.toFixed(3)}`, ok ? 'ok' : '');
     renderTable(); renderChart(); after();
   },
+  place(l, a) {
+    const L = pendingPlot(); if (L == null) return;
+    const v = s.table[L].v, dl = Math.abs(l - L), da = Math.abs(a - v);
+    if (dl <= 6 && da <= 0.06) { s.plot[L] = 'hand'; s.miss = null; beep(1700, .07); toast(`✓ مظبوطة! النقطة عند ${L} nm`, 'ok'); }
+    else { const { W, H, L: PL, R, T, B, x0, x1, y1 } = CG; s.miss = [PL + (l - x0) / (x1 - x0) * (W - PL - R), H - B - a / y1 * (H - T - B)]; beep(260, .12, .05); toast(dl > 6 ? `مكانها مش مظبوط على محور λ — دوّر على ${L} تحت` : `الارتفاع مش مظبوط — A المفروض ${v.toFixed(3)}`, 'bad'); }
+    renderChart(); after();
+  },
+  autoPlot() { flushPlot(); s.miss = null; renderChart(); after(); },
   lmax(l) {
+    flushPlot();
     if (!LIST.every(x => s.table[x])) { toast('كمّل الخمس قرايات الأول'); return; }
     const best = LIST.reduce((a, b) => s.table[b].v > s.table[a].v ? b : a, LIST[0]);
     if (l !== best) { toast('دي مش أعلى نقطة — λmax هو الطول الموجي اللي عنده أعلى امتصاص', 'bad'); mistake(`اخترت λmax = ${l} وهو مش أعلى نقطة`); if (s.mode === 'guide') return; }
@@ -709,7 +845,8 @@ function steps() {
       { L, t: 'خلي الـ Blank في مسار الضوء', h: 'لو الـ KMnO₄ هي اللي في مسار الضوء، زق المكبس لجوه لحد الآخر (اسحبه لفوق).', hl: ['g-rod'], ok: () => (beamItem() === 'blank' && s.lambda === L) || (zeroOK() && s.lambda === L) },
       { L, t: 'صفّر الجهاز على الـ Blank (ZERO)', h: 'الشاشة لازم تقرا 0.000. التصفير بيتعمل تاني مع كل طول موجي جديد.', hl: ['k-zero'], ok: () => zeroOK() && s.lambda === L },
       { L, t: 'اسحب المكبس لحد تاني تكة', h: 'المكبس اللي قدام تحت: اسحبه لتحت أو دوس عليه. مع تاني تكة الـ KMnO₄ بيدخل مسار الضوء والجهاز يطلع القراية.', hl: ['g-rod'], ok: () => (beamItem() === 'kmno4' && zeroOK() && s.lambda === L) || !!s.table[L] },
-      { L, t: `سجّل القراية عند ${L} nm`, h: 'اقرا الرقم من الشاشة ودوس "سجّل القراية".', hl: ['btnRec'], ok: () => !!s.table[L] }
+      { L, t: `سجّل القراية عند ${L} nm`, h: 'اقرا الرقم من الشاشة ودوس "سجّل القراية".', hl: ['btnRec'], ok: () => !!s.table[L] },
+      { L, t: 'حط النقطة على الجراف بإيدك (اختياري)', h: `دوس على الجراف عند λ = ${L} والـ A اللي سجلتها. لو مش عايز، دوس "حطها لوحدها" أو كمّل الخطوة الجاية عادي.`, hl: ['chart'], ok: () => !!s.plot[L] }
     );
   });
   st.push({ t: 'حدد λmax من الجراف', h: 'دوس على أعلى نقطة في الجراف. ده الطول الموجي اللي عنده أعلى امتصاص.', hl: () => { const b = LIST.reduce((a, c) => s.table[c] && s.table[a] && s.table[c].v > s.table[a].v ? c : a, LIST[0]); return ['cpt-' + b]; }, ok: () => s.lmax != null });
@@ -779,6 +916,7 @@ async function runDemo() {
       await go(() => A.pull(), 'بيسحب المكبس… أول تكة', 700);
       await go(() => A.pull(), 'تاني تكة → الـ KMnO₄ في مسار الضوء', 1300);
       await go(() => A.record(), `بيكتب القراية عند ${L} nm`, 1100);
+      await go(() => A.place(L, s.table[L].v), `بيحط النقطة على الجراف بإيده`, 1000);
     }
     await go(() => A.lmax(525), 'بيحدد أعلى نقطة → λmax = 525 nm', 1400);
     say('خلصت ✓ جرّب أنت دلوقتي');
@@ -798,7 +936,22 @@ $('c-lid').onclick = () => A.lid();
 $('g-rod').addEventListener('pointerdown', rodDown); addEventListener('pointermove', rodMoveEv); addEventListener('pointerup', rodUp); addEventListener('pointercancel', rodUp);
 document.querySelectorAll('.cuv').forEach(c => c.onclick = () => A.pick(c.dataset.c));
 $('btnRec').onclick = () => A.record();
-$('chart').addEventListener('click', e => { const p = e.target.closest('.cpt'); if (p) A.lmax(+p.dataset.l); });
+$('btnAuto').onclick = () => A.autoPlot();
+function chartPt(e) { const sv = $('chart'), p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(sv.getScreenCTM().inverse()); const { W, H, L, R, T, B, x0, x1, y1 } = CG; return { x: q.x, y: q.y, l: x0 + (q.x - L) / (W - L - R) * (x1 - x0), a: (H - B - q.y) / (H - T - B) * y1, inside: q.x >= L && q.x <= W - R && q.y >= T && q.y <= H - B }; }
+$('chart').addEventListener('pointermove', e => {
+  const xh = $('xh'); if (!xh) return;
+  if (pendingPlot() == null || demo) { xh.classList.add('hidden'); return; }
+  const c = chartPt(e); if (!c.inside) { xh.classList.add('hidden'); return; }
+  const { W, H, L, R, T, B } = CG; xh.classList.remove('hidden');
+  $('xhv').setAttribute('x1', c.x); $('xhv').setAttribute('x2', c.x); $('xhv').setAttribute('y1', c.y); $('xhv').setAttribute('y2', H - B);
+  $('xhh').setAttribute('x1', L); $('xhh').setAttribute('x2', c.x); $('xhh').setAttribute('y1', c.y); $('xhh').setAttribute('y2', c.y);
+  $('xhc').setAttribute('cx', c.x); $('xhc').setAttribute('cy', c.y);
+  const t = `${Math.round(c.l)} nm · ${c.a.toFixed(2)}`, tx = Math.min(c.x + 10, W - R - 128), ty = Math.max(c.y - 30, T + 2);
+  $('xhb').setAttribute('x', tx); $('xhb').setAttribute('y', ty); $('xhb').setAttribute('width', 126); $('xhb').setAttribute('height', 22);
+  $('xht').setAttribute('x', tx + 8); $('xht').setAttribute('y', ty + 15); $('xht').textContent = t;
+});
+$('chart').addEventListener('pointerleave', () => { const xh = $('xh'); if (xh) xh.classList.add('hidden'); });
+$('chart').addEventListener('click', e => { if (demo) return; if (pendingPlot() != null) { const c = chartPt(e); if (c.inside) A.place(c.l, c.a); return; } const p = e.target.closest('.cpt'); if (p) A.lmax(+p.dataset.l); });
 $('btnReset').onclick = () => reset();
 $('btnDemo').onclick = runDemo; $('demoStop').onclick = () => { stopDemo(); };
 document.querySelectorAll('.seg button[data-mode]').forEach(b => b.onclick = () => reset(b.dataset.mode));
@@ -863,9 +1016,13 @@ async function nextPart(first) {
     paintFlow();
     await exModal('✅', 'الجزء ده خلص', p === 'dev' ? 'دلوقتي <b>الجزء العملي على الجهاز</b>: قيس الـ KMnO₄ عند الخمس أطوال موجية وحدد λ<sub>max</sub> من غير مساعدة.' : `دلوقتي <b>شيت الأسئلة</b>: ${X.qs.length} سؤال MCQ.`, 'يلا ←');
   }
-  X.cur = p; paintFlow();
-  if (p === 'dev') { showTab('sim'); reset('exam'); scrollTo({ top: 0, behavior: 'smooth' }); }
-  else { showTab('exam'); X.ts = Date.now(); renderSheet(); $('exSheet').classList.remove('hidden'); scrollTo({ top: 0, behavior: 'smooth' }); }
+  X.cur = p;
+  await walk(p, p === 'dev' ? 'ماشي ناحية الجهاز…' : 'رايح للشيت…', () => {
+    paintFlow();
+    if (p === 'dev') { showTab('sim'); reset('exam'); }
+    else { showTab('exam'); X.ts = Date.now(); renderSheet(); $('exSheet').classList.remove('hidden'); }
+    scrollTo(0, 0);
+  });
 }
 function optHTML(q, k, cls) {
   const b = BANK[q.i]; const oi = q.ord[k];
@@ -943,6 +1100,44 @@ $('rSet').onclick = () => { $('exResult').classList.add('hidden'); $('exSetup').
 $('exStart').onclick = startExam;
 setInterval(() => { if (X.on) $('fTime').textContent = fmt(Math.round((Date.now() - X.t0) / 1000)); }, 1000);
 paintSetup();
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function walk(target, txt, during) {
+  closeIntro();
+  if (RM) { during(); return; }
+  const w = $('walk'), cam = $('wCam');
+  cam.style.transition = 'none'; cam.style.transform = 'none';
+  w.className = 'on'; $('wTxt').textContent = txt;
+  await wait(40);
+  const r = $(target === 'dev' ? 'wDev' : 'wPaper').getBoundingClientRect(), cr = cam.getBoundingClientRect();
+  const ox = r.left + r.width / 2 - cr.left, oy = r.top + r.height / 2 - cr.top;
+  const sc = Math.max(cr.width / r.width, cr.height / r.height) * 1.15;
+  cam.style.transformOrigin = `${ox}px ${oy}px`;
+  during();
+  await wait(650);
+  cam.style.transition = ''; w.classList.add('go');
+  cam.style.transform = `translate(${cr.width / 2 - ox}px, ${cr.height / 2 - oy}px) scale(${sc})`;
+  await wait(1350);
+  w.classList.add('out');
+  await wait(460);
+  w.className = ''; cam.style.transform = 'none';
+}
+function closeIntro() {
+  const i = $('intro'); if (i.classList.contains('gone')) return;
+  $('tab-exam').insertBefore($('exSetup'), $('tab-exam').firstChild);
+  i.classList.add('gone'); document.body.style.overflow = '';
+}
+(function initIntro() {
+  document.body.style.overflow = 'hidden';
+  const tr = document.createElement('button'); tr.className = 'trn'; tr.id = 'inTrain'; tr.textContent = 'أو اتدرّب الأول على الجهاز بالخطوات ←';
+  $('inEnter').onclick = async () => {
+    beep(520, .05); $('intro').classList.add('opening');
+    await wait(RM ? 50 : 1500);
+    $('inSetup').appendChild($('exSetup')); $('inSetup').appendChild(tr); $('exSetup').classList.remove('hidden'); paintSetup();
+    document.querySelector('#intro .st1').classList.add('hide'); document.querySelector('#intro .st2').classList.remove('hide');
+  };
+  tr.onclick = () => walk('dev', 'ماشي ناحية الجهاز…', () => { showTab('sim'); reset('guide'); scrollTo(0, 0); });
+})();
 
 function fitView() { $('dev').setAttribute('viewBox', innerWidth < 640 ? '130 46 720 512' : '0 0 900 560'); }
 addEventListener('resize', fitView); fitView();
